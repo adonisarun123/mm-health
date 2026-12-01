@@ -53,7 +53,7 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-mint">
+    <footer className="relative overflow-hidden border-t border-line bg-ink-2">
       <div className="mx-auto max-w-[1320px] px-4 pt-20 sm:px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div className="max-w-sm">
@@ -94,7 +94,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p aria-hidden="true" className="display pointer-events-none select-none whitespace-nowrap px-2 pb-2 text-center text-[17.5vw] leading-[0.8] text-[#cfe5df]">
+      <p aria-hidden="true" className="display pointer-events-none select-none whitespace-nowrap px-2 pb-2 text-center text-[15vw] text-ink-3">
         monk mantra
       </p>
     </footer>

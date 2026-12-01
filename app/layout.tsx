@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Noto_Serif_Display, Open_Sans } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -10,10 +10,15 @@ import { MobileBar } from "@/components/MobileBar";
 import { SiteChrome } from "@/components/SiteChrome";
 import { SITE } from "@/lib/site";
 
-const bricolage = Bricolage_Grotesque({
+// The two faces on the business card: Noto Serif Display for headlines, Open Sans for everything else.
+const notoDisplay = Noto_Serif_Display({
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  variable: "--font-bricolage",
+  variable: "--font-noto-display",
+  display: "swap",
+});
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  variable: "--font-open-sans",
   display: "swap",
 });
 
@@ -38,7 +43,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#fffcf9" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 const orgSchema = {
   "@context": "https://schema.org",
@@ -56,7 +61,7 @@ const orgSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={bricolage.variable}>
+    <html lang="en-IN" className={`${notoDisplay.variable} ${openSans.variable}`}>
       <body className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-paper focus:px-4 focus:py-2 focus:text-ink">
           Skip to content

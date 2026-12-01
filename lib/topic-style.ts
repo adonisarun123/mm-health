@@ -2,10 +2,10 @@
 export type TopicKey = "growth-strategy" | "d2c-ecommerce-marketing" | "travel-hospitality-marketing" | "healthcare-marketing";
 
 export const TOPIC_STYLE: Record<TopicKey, { short: string; bg: string; ink: string; motif: "orbit" | "bars" | "waves" | "cross" }> = {
-  "growth-strategy": { short: "Growth", bg: "var(--color-lilac)", ink: "#4b3f8f", motif: "orbit" },
-  "d2c-ecommerce-marketing": { short: "D2C", bg: "var(--color-butter)", ink: "#6b5a00", motif: "bars" },
-  "travel-hospitality-marketing": { short: "Hospitality", bg: "var(--color-mint)", ink: "#12594d", motif: "waves" },
-  "healthcare-marketing": { short: "Healthcare", bg: "var(--color-blush)", ink: "#8a2a55", motif: "cross" },
+  "growth-strategy": { short: "Growth", bg: "var(--color-lilac)", ink: "#3b2882", motif: "orbit" },
+  "d2c-ecommerce-marketing": { short: "D2C", bg: "var(--color-butter)", ink: "#8f3d0e", motif: "bars" },
+  "travel-hospitality-marketing": { short: "Hospitality", bg: "var(--color-mint)", ink: "#552478", motif: "waves" },
+  "healthcare-marketing": { short: "Healthcare", bg: "var(--color-blush)", ink: "#99135f", motif: "cross" },
 };
 
 /** Small deterministic hash so each card's motif sits slightly differently. */

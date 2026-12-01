@@ -42,6 +42,7 @@ export const PRICE = {
 } as const;
 
 export const NAV = [
+  { label: "Healthcare", href: "/healthcare-marketing" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "How we measure", href: "/case-studies" },

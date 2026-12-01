@@ -2,24 +2,33 @@
 
 @theme {
   /*
-   * Light, warm palette (Oct 2026 retheme, after alivea.co). Token names are kept from the
-   * dark build so every page moves together: "ink" is now the page/background family and
-   * "paper" is now the text/foreground family. "gold" is the single accent: deep teal.
+   * Brand palette (Dec 2026 retheme, taken from the new business card): white paper, aubergine
+   * ink, logo purple as the one accent, and the purple-to-orange gradient of the arches kept for
+   * the hero artwork, thin rules and data bars. Token names are kept from earlier builds so every
+   * page moves together: "ink" is the page/background family, "paper" is the text/foreground
+   * family, and "gold" is the accent (now purple).
    */
-  --color-ink: #fffcf9;      /* page background, warm off-white */
-  --color-ink-2: #fdf3ef;    /* alternate section, warm blush-cream */
-  --color-ink-3: #f3e7e3;    /* chips, tracks, quiet fills */
-  --color-line: #e9dcd7;     /* hairlines and borders */
-  --color-paper: #383435;    /* body text and primary buttons, charcoal */
-  --color-muted: #6b6264;    /* secondary text, 5.9:1 on ink */
-  --color-gold: #12594d;     /* accent, deep teal, 7.6:1 on ink */
-  --color-leak: #c9372c;     /* lost patients, coral red, 5.0:1 on ink */
-  --color-violet: #ffcae5;   /* legacy name, now blush; used only in tints */
-  --color-blush: #ffcae5;
-  --color-butter: #fdffb6;
-  --color-mint: #e4f1ee;
-  --color-lilac: #dedaf4;
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #ffffff;      /* page background */
+  --color-ink-2: #faf6fb;    /* alternate section, faint lilac */
+  --color-ink-3: #f1e9f3;    /* chips, tracks, quiet fills */
+  --color-line: #e6dae7;     /* hairlines and borders, the rule on the card */
+  --color-paper: #1d141f;    /* headlines, body text and dark buttons, aubergine */
+  --color-muted: #5d5562;    /* secondary text, 7.2:1 on white */
+  --color-gold: #552478;     /* accent, brand purple, 11:1 on white */
+  --color-gold-deep: #480072;/* the purple of the logo; hover state of the accent */
+  --color-leak: #c9372c;     /* lost patients, coral red, 5.2:1 on white */
+  --color-violet: #fde8f3;   /* legacy name; used only in tints */
+  --color-blush: #fde8f3;    /* magenta tint */
+  --color-butter: #fff3e8;   /* legacy name, now the orange tint */
+  --color-mint: #f7f1f9;     /* legacy name, now the purple tint */
+  --color-lilac: #ecebf9;    /* indigo tint */
+  /* The arch gradient, bottom to top. */
+  --color-arch-indigo: #3b2882;
+  --color-arch-magenta: #ec0b64;
+  --color-arch-red: #f14d25;
+  --color-arch-orange: #fc963e;
+  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-noto-display), "Noto Serif Display", Georgia, "Times New Roman", serif;
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   /* Smallest text size is 13px, not Tailwind's 12px: legible on phones. */
   --text-xs: 0.8125rem;
@@ -47,47 +56,50 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-::selection { background: var(--color-gold); color: var(--color-ink); }
+::selection { background: var(--color-gold); color: #ffffff; }
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
 
-/* Display type: Bricolage Grotesque, heavy, large optical size. */
+/* Display type: Noto Serif Display at regular weight, the face of the name on the card. */
 .display {
-  font-variation-settings: "opsz" 96, "wdth" 100;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
 }
+/* Large figures. Same face; lining, fixed-width numerals so prices and counts align. */
 .display-condensed {
-  font-variation-settings: "opsz" 96, "wdth" 75;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 0.92;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
-.brand-gradient { background: linear-gradient(90deg, var(--color-gold), #3f9483); }
+/* Long passages set in the display face need more air between lines than a headline does. */
+.display-loose { line-height: 1.16; }
+.brand-gradient { background: linear-gradient(90deg, var(--color-gold), var(--color-arch-magenta) 45%, var(--color-arch-red) 75%, var(--color-arch-orange)); }
 .brand-text {
-  background: linear-gradient(90deg, var(--color-gold), #3f9483);
+  background: linear-gradient(90deg, var(--color-gold), var(--color-arch-magenta) 45%, var(--color-arch-red) 75%, var(--color-arch-orange));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-/* Soft pastel wash behind hero sections: blush, butter and mint, fading into the page. */
+/* Faint echo of the arch colours behind inner-page heroes. Barely there by design: the page stays white. */
 .wash {
   background:
-    radial-gradient(60% 70% at 85% 10%, color-mix(in oklab, var(--color-blush) 75%, transparent), transparent 70%),
-    radial-gradient(50% 60% at 15% 30%, color-mix(in oklab, var(--color-butter) 80%, transparent), transparent 70%),
-    radial-gradient(55% 55% at 60% 95%, color-mix(in oklab, var(--color-mint) 90%, transparent), transparent 70%);
+    radial-gradient(50% 60% at 94% 0%, color-mix(in oklab, var(--color-arch-magenta) 9%, transparent), transparent 70%),
+    radial-gradient(36% 46% at 72% 4%, color-mix(in oklab, var(--color-arch-orange) 11%, transparent), transparent 70%),
+    radial-gradient(46% 60% at 4% 100%, color-mix(in oklab, var(--color-arch-indigo) 6%, transparent), transparent 70%);
 }
 @layer components {
-/* Main conversion pill: butter fill, charcoal outline and a chunky offset shadow (after alivea.co). */
+/* Main conversion pill: solid brand purple. */
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
-  background: var(--color-butter); color: var(--color-paper); font-weight: 600;
-  border: 1.5px solid var(--color-paper); border-radius: 999px;
-  box-shadow: 3px 3px 0 var(--color-paper);
-  transition: transform .15s var(--ease-out-quint), box-shadow .15s var(--ease-out-quint);
+  background: var(--color-gold); color: #ffffff; font-weight: 600;
+  border-radius: 999px;
+  transition: background-color .2s var(--ease-out-quint), transform .2s var(--ease-out-quint);
 }
-.btn-primary:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-paper); }
+.btn-primary:hover { background: var(--color-gold-deep); transform: translateY(-1px); }
 .btn-primary:disabled { opacity: .6; transform: none; }
-/* Light cards that sit on the wash, as on alivea.co. */
-.card { background: #ffffff; border: 1px solid var(--color-line); border-radius: 28px; box-shadow: 0 20px 50px -30px rgba(56,52,53,.25); }
+/* White cards on a hairline, with a soft purple-tinted lift. */
+.card { background: #ffffff; border: 1px solid var(--color-line); border-radius: 20px; box-shadow: 0 24px 60px -40px rgba(72,0,114,.3); }
 }
 .grain::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.035;
@@ -100,6 +112,12 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* The hero arches draw themselves once on load: up from the floor and over. */
+@keyframes arch-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arch-fade { from { opacity: 0; } to { opacity: 1; } }
+.arch-stroke { stroke-dasharray: 1; animation: arch-draw 1.5s var(--ease-out-quint) both; }
+.arch-late { animation: arch-fade .7s ease-out both; }
 
 /* Panel animations used by the stage mock-ups */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

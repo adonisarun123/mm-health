@@ -21,8 +21,8 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b border-line bg-ink/85 backdrop-blur-md" : "border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-ink/90 backdrop-blur-md transition-colors duration-300 ${
+        scrolled || open ? "border-line" : "border-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-10">
@@ -31,9 +31,9 @@ export function Header() {
           <Image src="/logo.png" alt="Monk Mantra" width={120} height={36} sizes="120px" priority className="h-8 w-auto lg:h-9" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="text-[15px] text-muted transition-colors hover:text-paper">
+            <Link key={n.href} href={n.href} className="text-[15px] text-muted transition-colors hover:text-gold">
               {n.label}
             </Link>
           ))}

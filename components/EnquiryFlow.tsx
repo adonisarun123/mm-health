@@ -2,15 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * The hero's one bold moment: enquiries flow left to right through three gates
- * (found, answered, attended). Red dots are customers lost at a gate; teal dots
- * convert. The toggle switches leak rates between a typical practice and
- * one with the gaps closed. Purely illustrative, labelled as such in the UI.
+ * Enquiries flow left to right through three gates (found, answered, attended).
+ * Red dots are patients lost at a gate; purple dots reach a chair. The toggle
+ * switches leak rates between a typical practice and one with the gaps closed.
+ * Purely illustrative, labelled as such in the UI.
  */
 const GATES = [
   { x: 0.3, label: "Found in search" },
   { x: 0.56, label: "Enquiry answered" },
-  { x: 0.8, label: "Became a customer" },
+  { x: 0.8, label: "Turned up" },
 ] as const;
 
 // Leak probability at each gate. "today" mirrors the estimator's assumptions.
@@ -19,17 +19,17 @@ type Mode = keyof typeof RATES;
 
 /**
  * The headline figure is computed from the stated rates, not counted from the random
- * simulation, so it is the same on every visit: 47 for a typical business, 81 with leaks closed.
+ * simulation, so it is the same on every visit: 47 for a typical practice, 81 with leaks closed.
  */
 const TURN_UP = Object.fromEntries(
   (Object.keys(RATES) as Mode[]).map((m) => [m, Math.round(RATES[m].reduce((s, r) => s * (1 - r), 100))])
 ) as Record<Mode, number>;
 
 const C = {
-  dot: "rgba(56,52,53,.55)",
-  seated: "#12594d",
+  dot: "rgba(29,20,31,.4)",
+  seated: "#552478",
   lost: (a: number) => `rgba(201,55,44,${a})`,
-  gate: ["rgba(233,220,215,0)", "rgba(107,98,100,.45)", "rgba(233,220,215,0)"],
+  gate: ["rgba(230,218,231,0)", "rgba(93,85,98,.45)", "rgba(230,218,231,0)"],
 };
 
 type P = { x: number; y: number; lane: number; speed: number; gate: number; dead: boolean; vy: number; life: number };
@@ -52,7 +52,7 @@ export function EnquiryFlow() {
     let onScreen = true;
 
     const laneY = (lane: number, x: number) => {
-      // lanes start spread out and converge towards the sale on the right
+      // lanes start spread out and converge towards the chair on the right
       const spread = (1 - Math.min(x / 0.9, 1)) * 0.36 + 0.04;
       return h * (0.5 + lane * spread);
     };
@@ -155,7 +155,7 @@ export function EnquiryFlow() {
         ))}
       </div>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-5">
-        <div role="radiogroup" aria-label="Business state" className="inline-flex rounded-full border border-line bg-white p-1 text-sm">
+        <div role="radiogroup" aria-label="Practice state" className="inline-flex rounded-full border border-line bg-white p-1 text-sm">
           {(["today", "closed"] as Mode[]).map((m) => (
             <button
               key={m}
@@ -164,13 +164,13 @@ export function EnquiryFlow() {
               onClick={() => setMode(m)}
               className={`min-h-11 rounded-full px-4 transition-colors ${mode === m ? "bg-paper text-ink" : "text-muted hover:text-paper"}`}
             >
-              {m === "today" ? "A typical business" : "Leaks closed"}
+              {m === "today" ? "A typical practice" : "Leaks closed"}
             </button>
           ))}
         </div>
         <p className="text-right text-sm text-muted" aria-live="polite">
           <span className="display-condensed mr-2 align-[-0.1em] text-4xl text-gold tabular-nums">{TURN_UP[mode]}</span>
-          of every 100 enquiries become customers
+          of every 100 enquiries turn up as patients
           <span className="mt-1 block text-sm font-medium text-paper">Illustration, not a client result</span>
         </p>
       </div>

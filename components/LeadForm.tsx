@@ -25,7 +25,7 @@ function sectorFor(source: string) {
   return m && SECTORS.some(([v]) => v === m[1]) ? m[1] : "";
 }
 
-export function LeadForm({ source = "website" }: { source?: string }) {
+export function LeadForm({ source = "website", example = "e.g. Sunrise Interiors, or yourbrand.in" }: { source?: string; example?: string }) {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
 
@@ -75,7 +75,7 @@ export function LeadForm({ source = "website" }: { source?: string }) {
       </label>
       <label className="block sm:col-span-2">
         <span className="mb-1.5 block text-sm text-muted">Business name or website</span>
-        <input name="practice" required className={field} placeholder="e.g. Sunrise Interiors, or yourbrand.in" />
+        <input name="practice" required className={field} placeholder={example} />
       </label>
       <details className="group sm:col-span-2">
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm text-paper [&::-webkit-details-marker]:hidden">
