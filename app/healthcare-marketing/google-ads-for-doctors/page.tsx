@@ -52,7 +52,7 @@ const data: ContentPageData = {
     { label: "Hard constraint", value: "Google prohibits personalised targeting based on inferred health conditions" },
     { label: "Typical structure", value: "Search on procedure intent, call-only on urgent intent, remarketing limited to non-health pages" },
     { label: "Measured on", value: "Cost per booked appointment and per attended appointment, not cost per click or lead" },
-    { label: "Starting from", value: "₹14,400 per month management, scoped to the account not to your ad spend" },
+    { label: "Starting from", value: "₹15,000 per month management, scoped to the account not to your ad spend" },
     { label: "Indian regulatory frame", value: "MCI Reg. 6.1, Drugs and Magic Remedies Act 1954, CCPA 2022 guidelines" },
   ],
 

@@ -26,8 +26,8 @@ export const SITE = {
  * House rule: lead with an entry point ("from ₹X"), never a range.
  */
 export const PRICE = {
-  /** Entry retainer for any sector. */
-  base: "₹10,000",
+  /** Entry retainer for sectors outside healthcare. */
+  base: "₹20,000",
   doctor: "₹18,000",
   clinic: "₹30,000",
   hospital: "₹50,000",
