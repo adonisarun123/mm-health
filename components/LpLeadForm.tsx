@@ -45,7 +45,7 @@ export function LpLeadForm({ source = "lp-doctors" }: { source?: string }) {
       setState("sent");
       (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { form_source: source, practice_type: "doctor" });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "We couldn't send that. WhatsApp +91 98458 60005 instead.");
+      setError(err instanceof Error ? err.message : "We couldn't send that. WhatsApp +91 70901 24000 instead.");
       setState("error");
     }
   }

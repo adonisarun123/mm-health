@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   const t = mailer();
   if (!t) {
     console.error("[leads] SMTP not configured; lead not emailed", { practice: d.practice, source: d.source });
-    return NextResponse.json({ error: "Our form is down right now. Email hello@monkmantra.com or WhatsApp +91 98458 60005." }, { status: 503 });
+    return NextResponse.json({ error: "Our form is down right now. Email hello@monkmantra.com or WhatsApp +91 70901 24000." }, { status: 503 });
   }
 
   const rows = Object.entries({ Name: d.name, Phone: d.phone, Email: d.email || "-", Business: d.practice, Sector: d.practiceType, Source: d.source || "-", Message: d.message || "-" })
@@ -42,6 +42,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("[leads] send failed", e);
-    return NextResponse.json({ error: "We couldn't send that. Email hello@monkmantra.com or WhatsApp +91 98458 60005." }, { status: 502 });
+    return NextResponse.json({ error: "We couldn't send that. Email hello@monkmantra.com or WhatsApp +91 70901 24000." }, { status: 502 });
   }
 }
