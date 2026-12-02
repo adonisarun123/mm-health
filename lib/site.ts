@@ -28,9 +28,9 @@ export const SITE = {
 export const PRICE = {
   /** Entry retainer for any sector. */
   base: "₹10,000",
-  doctor: "₹12,000",
-  clinic: "₹18,000",
-  hospital: "₹45,000",
+  doctor: "₹18,000",
+  clinic: "₹30,000",
+  hospital: "₹50,000",
   group: "₹30,000",
   singleTool: "₹15,000",
   whatsapp: "₹9,000",

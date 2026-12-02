@@ -52,7 +52,7 @@ const data: ContentPageData = {
     { label: "Governing rules", value: "MCI Code of Ethics 2002 (Reg. 6.1), Drugs and Magic Remedies Act 1954, CCPA 2022 guidelines, DPDP Act 2023" },
     { label: "Typical first results", value: "Local visibility and call volume shift in 6–10 weeks; organic compounding from month 4" },
     { label: "Also built in-house", value: "Booking systems, patient CRMs, WhatsApp reminders, dashboards" },
-    { label: "Starting from", value: "₹12,000 per month for a doctor, ₹18,000 for a clinic; custom tools from ₹15,000" },
+    { label: "Starting from", value: "₹18,000 per month for a doctor, ₹30,000 for a clinic; custom tools from ₹15,000" },
     { label: "Based in", value: "Bengaluru, India — working with practices across India, UAE, UK and US" },
   ],
 
@@ -263,7 +263,7 @@ const data: ContentPageData = {
     {
       question: "What does healthcare marketing cost for a clinic in India?",
       answer:
-        "For a single-location clinic, a programme starts from about ₹18,000 per month in retainer, plus ad spend, and scales with catchment size and how many services you want visibility for. Hospitals and multi-location groups run higher because the work spans service lines and locations. We would rather scope against your catchment size and appointment capacity than quote a package blindly — a clinic that can only take forty new patients a month should not be buying demand for two hundred.",
+        "For a single-location clinic, a programme starts from about ₹30,000 per month in retainer, plus ad spend, and scales with catchment size and how many services you want visibility for. Hospitals and multi-location groups run higher because the work spans service lines and locations. We would rather scope against your catchment size and appointment capacity than quote a package blindly — a clinic that can only take forty new patients a month should not be buying demand for two hundred.",
     },
     {
       question: "Do you handle HIPAA compliance?",

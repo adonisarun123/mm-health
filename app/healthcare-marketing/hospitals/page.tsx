@@ -53,7 +53,7 @@ const data: ContentPageData = {
     { label: "Key channels", value: "Organic search, consultant profiles, local search per branch, paid search, referral marketing, reputation" },
     { label: "Main internal blocker", value: "Approval cycles across marketing, clinical and legal — we plan around it" },
     { label: "Realistic horizon", value: "4–6 months to meaningful service line movement" },
-    { label: "Starting from", value: "₹45,000 per month, scaling with the number of service lines and facilities" },
+    { label: "Starting from", value: "₹50,000 per month, scaling with the number of service lines and facilities" },
     { label: "Also built in-house", value: "Referral portals, enquiry routing, department dashboards, patient feedback systems" },
   ],
 

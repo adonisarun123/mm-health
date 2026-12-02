@@ -53,7 +53,7 @@ const data: ContentPageData = {
     { label: "Second channel", value: "Tightly geofenced Google Ads on symptom and near-me intent" },
     { label: "Common leak", value: "Missed calls and unanswered WhatsApp outside consulting hours" },
     { label: "First signal", value: "Calls and direction requests move in 6–10 weeks" },
-    { label: "Starting from", value: "₹18,000 per month plus ad spend, scaling with catchment and branch count" },
+    { label: "Starting from", value: "₹30,000 per month plus ad spend, scaling with catchment and branch count" },
     { label: "Reported in", value: "Enquiries, booked appointments, attended appointments and cost per attended patient" },
   ],
 
@@ -257,7 +257,7 @@ const data: ContentPageData = {
     {
       question: "How much should a clinic spend on marketing?",
       answer:
-        "As a rough frame, established clinics in India commonly run between five and ten percent of revenue on marketing, with newer clinics going higher for the first year. In absolute terms a single-location clinic can start a serious programme from about ₹18,000 per month in retainer plus ad spend, scaling as coverage widens. The more useful question is your cost per attended patient against the lifetime value of that patient — a dental practice with a ₹60,000 average treatment plan can justify spend a general physician cannot.",
+        "As a rough frame, established clinics in India commonly run between five and ten percent of revenue on marketing, with newer clinics going higher for the first year. In absolute terms a single-location clinic can start a serious programme from about ₹30,000 per month in retainer plus ad spend, scaling as coverage widens. The more useful question is your cost per attended patient against the lifetime value of that patient — a dental practice with a ₹60,000 average treatment plan can justify spend a general physician cannot.",
     },
     {
       question: "Is local SEO or Google Ads better for a clinic?",

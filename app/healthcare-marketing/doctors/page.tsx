@@ -53,7 +53,7 @@ const data: ContentPageData = {
     { label: "What we avoid", value: "Solicitation, superlatives, guaranteed outcomes, before-and-after imagery, testimonial advertising" },
     { label: "Your time commitment", value: "Roughly 60–120 minutes a month for clinical review and recording" },
     { label: "First signal", value: "Profile and branded search movement in 4–6 weeks" },
-    { label: "Starting from", value: "₹12,000 per month, scaling with how many conditions you want covered" },
+    { label: "Starting from", value: "₹18,000 per month, scaling with how many conditions you want covered" },
     { label: "Governing rule", value: "MCI Code of Ethics 2002, Regulation 6.1 (NMC 2023 regulations remain in abeyance)" },
   ],
 
@@ -257,7 +257,7 @@ const data: ContentPageData = {
     {
       question: "How much does marketing cost for an individual doctor?",
       answer:
-        "A focused programme for a single consultant starts from about ₹12,000 per month, rising with how many conditions you want coverage for and whether paid search is part of the mix. Website and booking build is usually a separate one-time cost. We would rather size this against your consulting capacity than sell a package — there is no point generating demand for slots you do not have.",
+        "A focused programme for a single consultant starts from about ₹18,000 per month, rising with how many conditions you want coverage for and whether paid search is part of the mix. Website and booking build is usually a separate one-time cost. We would rather size this against your consulting capacity than sell a package — there is no point generating demand for slots you do not have.",
     },
     {
       question: "Can you help if a negative review or news item is ranking for my name?",
