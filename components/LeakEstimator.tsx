@@ -95,8 +95,8 @@ export function LeakEstimator() {
   };
 
   return (
-    <section id="estimator" aria-labelledby="est-h" className="scroll-mt-24 border-y border-line bg-ink-2">
-      <div className="mx-auto grid max-w-[1320px] gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:px-10 lg:py-32">
+    <section id="estimator" aria-labelledby="est-h" className="mx-3 scroll-mt-24 overflow-hidden rounded-[28px] bg-ink-2 sm:mx-4">
+      <div className="mx-auto grid max-w-[1320px] gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:px-10 lg:py-24">
         <div>
           <h2 id="est-h" className="display text-4xl sm:text-5xl">What is your practice losing each month?</h2>
           <p className="mt-6 max-w-lg text-lg text-muted">Three inputs. No email required. An estimate, not a measurement; the free audit measures yours.</p>

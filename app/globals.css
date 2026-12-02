@@ -113,6 +113,42 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
+/* Pastel mesh of the arch colours: the surface behind the hero and the product stages. */
+.mesh {
+  background:
+    radial-gradient(58% 78% at 100% 0%, #ffdcc6 0%, transparent 62%),
+    radial-gradient(48% 70% at 74% 100%, #f8d5ea 0%, transparent 66%),
+    radial-gradient(62% 72% at 0% 100%, #e5e0fa 0%, transparent 62%),
+    radial-gradient(40% 50% at 8% 0%, #fde9f4 0%, transparent 70%),
+    #fbf7fc;
+}
+/* Diagonal brand gradient for tiles that carry white text: text sits at the dark corner. */
+.tile-gradient { background: linear-gradient(28deg, #2d1f6e 0%, #552478 26%, #b0127c 54%, #ec0b64 72%, #f14d25 88%, #fc963e 100%); }
+/* Deep aubergine panels. A faint glow of the arch colours keeps them from reading as flat black. */
+.panel-dark {
+  background:
+    radial-gradient(50% 70% at 100% 0%, rgba(236,11,100,.28) 0%, transparent 65%),
+    radial-gradient(45% 60% at 0% 100%, rgba(59,40,130,.55) 0%, transparent 70%),
+    #1d141f;
+  color: #ffffff;
+}
+
+/* Floating interface cards drift a few pixels; the services ribbon scrolls. */
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.float { animation: float-y 7s ease-in-out infinite; }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+.ribbon { display: flex; width: max-content; animation: ribbon 60s linear infinite; }
+.ribbon:hover { animation-play-state: paused; }
+
+/* Blocks ease in as they enter the viewport. Scroll-driven and CSS-only, so content is never hidden without it. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  .rise-in { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 38%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float, .ribbon, .rise-in { animation: none !important; }
+}
+
 /* The hero arches draw themselves once on load: up from the floor and over. */
 @keyframes arch-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes arch-fade { from { opacity: 0; } to { opacity: 1; } }

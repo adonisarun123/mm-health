@@ -25,16 +25,24 @@ const TURN_UP = Object.fromEntries(
   (Object.keys(RATES) as Mode[]).map((m) => [m, Math.round(RATES[m].reduce((s, r) => s * (1 - r), 100))])
 ) as Record<Mode, number>;
 
-const C = {
+const LIGHT = {
   dot: "rgba(29,20,31,.4)",
   seated: "#552478",
   lost: (a: number) => `rgba(201,55,44,${a})`,
   gate: ["rgba(230,218,231,0)", "rgba(93,85,98,.45)", "rgba(230,218,231,0)"],
 };
+/** On the dark band: pale dots, orange for patients who turn up, magenta for the ones lost. */
+const DARK = {
+  dot: "rgba(255,255,255,.5)",
+  seated: "#fc963e",
+  lost: (a: number) => `rgba(255,62,128,${a})`,
+  gate: ["rgba(255,255,255,0)", "rgba(255,255,255,.3)", "rgba(255,255,255,0)"],
+};
 
 type P = { x: number; y: number; lane: number; speed: number; gate: number; dead: boolean; vy: number; life: number };
 
-export function EnquiryFlow() {
+export function EnquiryFlow({ dark = false }: { dark?: boolean }) {
+  const C = dark ? DARK : LIGHT;
   const ref = useRef<HTMLCanvasElement>(null);
   const modeRef = useRef<Mode>("today");
   const [mode, setMode] = useState<Mode>("today");
@@ -142,36 +150,37 @@ export function EnquiryFlow() {
     if (reduce) drawStatic(); else start();
 
     return () => { stop(); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", onVis); };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dark]);
 
   return (
     <div className="w-full">
       <div className="relative h-[220px] sm:h-[320px] lg:h-[360px]">
         <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         {GATES.map((g) => (
-          <span key={g.label} className="absolute top-0 hidden -translate-x-1/2 whitespace-nowrap text-sm text-muted sm:block" style={{ left: `${g.x * 100}%` }}>
+          <span key={g.label} className={`absolute top-0 hidden -translate-x-1/2 whitespace-nowrap text-sm sm:block ${dark ? "text-white/70" : "text-muted"}`} style={{ left: `${g.x * 100}%` }}>
             {g.label}
           </span>
         ))}
       </div>
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-5">
-        <div role="radiogroup" aria-label="Practice state" className="inline-flex rounded-full border border-line bg-white p-1 text-sm">
+      <div className={`mt-4 flex flex-wrap items-end justify-between gap-4 border-t pt-5 ${dark ? "border-white/15" : "border-line"}`}>
+        <div role="radiogroup" aria-label="Practice state" className={`inline-flex rounded-full border p-1 text-sm ${dark ? "border-white/20 bg-white/10" : "border-line bg-white"}`}>
           {(["today", "closed"] as Mode[]).map((m) => (
             <button
               key={m}
               role="radio"
               aria-checked={mode === m}
               onClick={() => setMode(m)}
-              className={`min-h-11 rounded-full px-4 transition-colors ${mode === m ? "bg-paper text-ink" : "text-muted hover:text-paper"}`}
+              className={`min-h-11 rounded-full px-4 transition-colors ${mode === m ? (dark ? "bg-white text-paper" : "bg-paper text-ink") : dark ? "text-white/70 hover:text-white" : "text-muted hover:text-paper"}`}
             >
               {m === "today" ? "A typical practice" : "Leaks closed"}
             </button>
           ))}
         </div>
-        <p className="text-right text-sm text-muted" aria-live="polite">
-          <span className="display-condensed mr-2 align-[-0.1em] text-4xl text-gold tabular-nums">{TURN_UP[mode]}</span>
+        <p className={`text-right text-sm ${dark ? "text-white/70" : "text-muted"}`} aria-live="polite">
+          <span className={`display-condensed mr-2 align-[-0.1em] text-5xl tabular-nums ${dark ? "text-arch-orange" : "text-gold"}`}>{TURN_UP[mode]}</span>
           of every 100 enquiries turn up as patients
-          <span className="mt-1 block text-sm font-medium text-paper">Illustration, not a client result</span>
+          <span className={`mt-1 block text-sm font-medium ${dark ? "text-white" : "text-paper"}`}>Illustration, not a client result</span>
         </p>
       </div>
     </div>

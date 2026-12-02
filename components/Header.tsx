@@ -20,12 +20,13 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-ink/90 backdrop-blur-md transition-colors duration-300 ${
-        scrolled || open ? "border-line" : "border-transparent"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+      <div
+        className={`mx-auto max-w-[1320px] rounded-[22px] border bg-white/80 backdrop-blur-md transition-[box-shadow,border-color,background-color] duration-300 ${
+          scrolled || open ? "border-line bg-white/95 shadow-[0_18px_44px_-28px_rgba(72,0,114,.45)]" : "border-white/70"
+        }`}
+      >
+      <div className="flex h-14 items-center justify-between pl-4 pr-2.5 sm:pl-5 lg:h-16 lg:pl-7 lg:pr-3">
         <Link href="/" aria-label="Monk Mantra home" className="shrink-0 py-1.5" onClick={() => setOpen(false)}>
           {/* Intrinsic size matches the rendered size (~36px tall) so next/image serves a ~240px file, not the 1645px master. */}
           <Image src="/logo.png" alt="Monk Mantra" width={120} height={36} sizes="120px" priority className="h-8 w-auto lg:h-9" />
@@ -42,13 +43,13 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/get-started"
-            className="btn-primary hidden px-5 text-sm sm:inline-flex"
+            className="btn-primary hidden px-5 text-sm sm:inline-flex lg:min-h-10"
           >
             Get a free audit
           </Link>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-line bg-white lg:hidden"
+            className="grid size-10 place-items-center rounded-full border border-line bg-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -63,7 +64,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ink px-4 pb-10 pt-6 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line px-4 pb-6 pt-4 sm:px-5 lg:hidden">
           <ul className="space-y-1">
             {NAV.map((n) => (
               <li key={n.href}>
@@ -86,6 +87,7 @@ export function Header() {
           </div>
         </nav>
       )}
+      </div>
     </header>
   );
 }
