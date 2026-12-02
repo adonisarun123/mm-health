@@ -53,7 +53,7 @@ const data: ContentPageData = {
     { label: "Tracking method", value: "Grid scans across the catchment, because rank changes street by street" },
     { label: "Most common fault", value: "A single generic category with no services mapped and no service area logic" },
     { label: "Typical first movement", value: "Calls and direction requests shift in 6–10 weeks" },
-    { label: "Starting from", value: "₹10,000 per month for a single location, scaling with branch count" },
+    { label: "Starting from", value: "₹12,000 per month for a single location, scaling with branch count" },
   ],
 
   pains: {

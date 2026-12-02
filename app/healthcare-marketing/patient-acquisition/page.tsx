@@ -53,7 +53,7 @@ const data: ContentPageData = {
     { label: "Denominator", value: "New patients who attended, never enquiries, form fills or calls" },
     { label: "Usual biggest leak", value: "Enquiry to contact made — response time and unanswered calls outside consulting hours" },
     { label: "Second biggest leak", value: "Booked to attended — no-shows, commonly a fifth to a third of bookings" },
-    { label: "Starting from", value: "₹18,000 per month, or ₹20,000 one-time for the measurement build alone" },
+    { label: "Starting from", value: "₹21,600 per month, or ₹20,000 one-time for the measurement build alone" },
     { label: "Required plumbing", value: "Call tracking, per-channel tagging and a join between marketing records and the appointment system" },
   ],
 

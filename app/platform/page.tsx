@@ -92,7 +92,7 @@ const data: ContentPageData = {
     tiers: [
       { name: "Starter", price: "₹799", cadence: "per doctor / month, billed annually", summary: "₹999 if billed monthly.", features: ["1 doctor, 1 receptionist", "Unlimited patients", "100 prescriptions a month", "Email support"], bestFor: "Solo practices" },
       { name: "Clinic", price: "₹1,999", cadence: "per doctor / month, billed annually", summary: "₹2,499 if billed monthly.", features: ["Up to 5 doctors", "Unlimited patients and prescriptions", "Full analytics", "WhatsApp and email support"], bestFor: "Clinics with up to five doctors", featured: true },
-      { name: "Digital Presence", price: "₹20,000", cadence: "per clinic / month", summary: "The half that brings patients in, run by Monk Mantra.", features: ["Website build, hosting and maintenance", "Monthly SEO and content", "Google Business Profile management", "Domain and data management"], bestFor: "Practices that want one team for both halves" },
+      { name: "Digital Presence", price: "₹24,000", cadence: "per clinic / month", summary: "The half that brings patients in, run by Monk Mantra.", features: ["Website build, hosting and maintenance", "Monthly SEO and content", "Google Business Profile management", "Domain and data management"], bestFor: "Practices that want one team for both halves" },
     ],
   },
 

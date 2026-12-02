@@ -53,7 +53,7 @@ const data: ContentPageData = {
     { label: "Right trigger point", value: "At discharge or billing, while the patient is still with you — not by email three days later" },
     { label: "Never acceptable", value: "Incentives, gating unhappy patients, staff-written reviews, buying ratings" },
     { label: "Realistically removable", value: "Fabricated reviews, non-patients, personal attacks, competitor sabotage, posts containing patient details" },
-    { label: "Starting from", value: "₹8,000 per month for a single location, scaling with branch count" },
+    { label: "Starting from", value: "₹9,600 per month for a single location, scaling with branch count" },
     { label: "Time to visible shift", value: "8–16 weeks for rating movement; longer for displacing an established search result" },
   ],
 
@@ -296,7 +296,7 @@ const data: ContentPageData = {
     {
       question: "How much does healthcare reputation management cost in India?",
       answer:
-        "As an entry point, a single-location clinic starts from about ₹8,000 per month for monitoring, generation and managed responses, while multi-branch groups and hospitals sit higher because each facility needs its own flow and its own reporting line. Active repair work — a damaging search result that needs displacing, or a review bombing incident — costs more in the first quarter and then settles. Prices are indicative only and depend on branch count, platform coverage and how much backlog exists on day one.",
+        "As an entry point, a single-location clinic starts from about ₹9,600 per month for monitoring, generation and managed responses, while multi-branch groups and hospitals sit higher because each facility needs its own flow and its own reporting line. Active repair work — a damaging search result that needs displacing, or a review bombing incident — costs more in the first quarter and then settles. Prices are indicative only and depend on branch count, platform coverage and how much backlog exists on day one.",
     },
   ],
 

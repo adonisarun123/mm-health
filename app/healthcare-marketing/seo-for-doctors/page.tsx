@@ -54,7 +54,7 @@ const data: ContentPageData = {
     { label: "Core architecture", value: "Symptom pages, condition pages and procedure pages linked hub-and-spoke" },
     { label: "Structured data used", value: "MedicalWebPage, Physician, MedicalCondition, MedicalProcedure, FAQPage, LocalBusiness" },
     { label: "Realistic timeline", value: "Movement on long-tail condition queries in 3–4 months, competitive terms 6–12" },
-    { label: "Starting from", value: "₹15,000 per month, scaling with how many conditions you want covered" },
+    { label: "Starting from", value: "₹18,000 per month, scaling with how many conditions you want covered" },
   ],
 
   pains: {
