@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { esc, mailer } from "@/lib/mail";
+import { newReference } from "@/lib/reference";
 
 const blank = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 
@@ -29,7 +30,8 @@ export async function POST(req: Request) {
   const parsed = Lead.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message?.startsWith("Add") ? parsed.error.issues[0].message : "Check the highlighted fields and try again." }, { status: 422 });
   const d = parsed.data;
-  if (d.company) return NextResponse.json({ ok: true }); // bot
+  const ref = newReference();
+  if (d.company) return NextResponse.json({ ok: true, ref }); // bot: same response shape, nothing sent
 
   const t = mailer();
   if (!t) {
@@ -37,7 +39,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Our form is down right now." }, { status: 503 });
   }
 
-  const rows = Object.entries({ Purpose: d.intent, Name: d.name, Phone: d.phone || "-", Email: d.email || "-", Business: d.practice || "-", Sector: d.practiceType, Source: d.source || "-", Message: d.message || "-" })
+  const rows = Object.entries({ Reference: ref, Purpose: d.intent, Name: d.name, Phone: d.phone || "-", Email: d.email || "-", Business: d.practice || "-", Sector: d.practiceType, Source: d.source || "-", Message: d.message || "-" })
     .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#666">${k}</td><td style="padding:6px 12px">${esc(String(v))}</td></tr>`).join("");
 
   try {
@@ -45,10 +47,11 @@ export async function POST(req: Request) {
       from: process.env.SMTP_FROM || "Monk Mantra <noreply@monkmantra.com>",
       to: process.env.EMAIL_RECIPIENT || "hello@monkmantra.com",
       replyTo: d.email || undefined,
-      subject: `${SUBJECT[d.intent]}: ${d.practice || d.name} (${d.practiceType})`,
+      subject: `[${ref}] ${SUBJECT[d.intent]}: ${d.practice || d.name} (${d.practiceType})`,
       html: `<table>${rows}</table>`,
     });
-    return NextResponse.json({ ok: true });
+    console.info("[leads] sent", { ref, intent: d.intent, source: d.source });
+    return NextResponse.json({ ok: true, ref });
   } catch (e) {
     console.error("[leads] send failed", e);
     return NextResponse.json({ error: "We couldn't send that just now." }, { status: 502 });

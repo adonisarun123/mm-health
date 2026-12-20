@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { SITE } from "@/lib/site";
 
@@ -95,6 +96,7 @@ export function LeadForm({
   const [error, setError] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const formRef = useRef<HTMLFormElement>(null);
+  const router = useRouter();
   const c = COPY[intent];
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -133,8 +135,9 @@ export function LeadForm({
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || `We couldn't send that. Try again, or email ${SITE.email}.`);
       setState("sent");
-      // GA4: purpose and form source only, never personal data or free text.
-      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { form_source: source, form_purpose: intent });
+      // The thank-you page records the GA4 conversion, once per reference.
+      const q = new URLSearchParams({ ref: String(json.ref || ""), type: intent, from: source });
+      router.push(`/thank-you?${q}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : `We couldn't send that. Try again, or email ${SITE.email}.`);
       setState("error");

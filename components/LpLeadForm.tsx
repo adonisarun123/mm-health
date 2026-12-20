@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 type State = "idle" | "sending" | "sent" | "error";
@@ -14,6 +15,7 @@ export function LpLeadForm({ source = "lp-doctors" }: { source?: string }) {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
   const [utm, setUtm] = useState("");
+  const router = useRouter();
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -43,7 +45,7 @@ export function LpLeadForm({ source = "lp-doctors" }: { source?: string }) {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || "We couldn't send that. Check the fields and try again.");
       setState("sent");
-      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { form_source: source, practice_type: "doctor" });
+      router.push(`/thank-you?${new URLSearchParams({ ref: String(json.ref || ""), type: "audit", from: source })}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "We couldn't send that. WhatsApp +91 70901 24000 instead.");
       setState("error");
