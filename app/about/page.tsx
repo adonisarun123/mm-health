@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CtaBand } from "@/components/CtaBand";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -73,12 +74,15 @@ export default function About() {
         </div>
       </section>
 
+      <CtaBand title="Want this team on your growth problem?" body="Start with a written audit of where enquiries are being lost. Free, and yours to keep." />
+
       <section className="border-t border-line bg-ink-2">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-8 px-4 py-20 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
           <h2 className="display max-w-2xl text-4xl sm:text-5xl">Tell us what isn&apos;t working.</h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/get-started" className="rounded-full bg-paper px-7 py-3.5 font-semibold text-ink">Get a free audit</Link>
-            <Link href="/contact" className="rounded-full border border-line px-7 py-3.5 text-paper hover:border-paper">Contact us</Link>
+            <Link href="/get-started#audit-form" className="btn-primary px-7 py-3">Request a free audit</Link>
+            <a href={SITE.phoneHref} className="inline-flex min-h-11 items-center rounded-full border border-field px-7 py-3 text-paper hover:border-paper">Call {SITE.phone}</a>
+            <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full border border-field px-7 py-3 text-paper hover:border-paper">Contact us</Link>
           </div>
         </div>
       </section>

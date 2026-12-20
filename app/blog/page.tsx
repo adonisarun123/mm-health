@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPosts } from "@/lib/posts";
 import { BlogCta, BlogHero, TopicNav, TopicTiles, toCard } from "@/components/PostList";
 import { FeatureCard, MiniCard } from "@/components/PostCard";
+import { CtaBand } from "@/components/CtaBand";
 import { PostGrid } from "@/components/PostGrid";
 
 export const metadata: Metadata = {
@@ -40,6 +41,8 @@ export default function Blog() {
       <div className="mt-16 lg:mt-24">
         <TopicTiles posts={posts} />
       </div>
+
+      <CtaBand title="Rather we did it for you?" body="Send your name and business. You get written findings in one week, yours to keep." />
 
       <PostGrid posts={rest} heading="The archive" />
       <BlogCta />

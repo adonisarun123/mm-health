@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ContentPageData } from "@/lib/page-schema";
 import { AUDIT_LABEL, SITE } from "@/lib/site";
+import { CtaBand } from "./CtaBand";
 import { LeadForm } from "./LeadForm";
 
 const abs = (p: string) => (p.startsWith("http") ? p : `${SITE.url}${p}`);
@@ -178,6 +179,8 @@ export function ContentPage({ data: d }: { data: ContentPageData }) {
         </section>
       )}
 
+      {d.pains && <CtaBand title={isProvider ? "Recognise any of these in your practice?" : "Recognise any of these in your business?"} body="The free audit shows which ones are costing you most, in writing within a week." />}
+
       {d.offerings && (
         <section className={SEC}>
           <div className={WRAP}>
@@ -218,6 +221,7 @@ export function ContentPage({ data: d }: { data: ContentPageData }) {
                 </li>
               ))}
             </ol>
+            <CtaBand variant="inline" title="Step one is free." body="The written audit comes first, with no obligation." />
           </div>
         </section>
       )}
@@ -261,6 +265,7 @@ export function ContentPage({ data: d }: { data: ContentPageData }) {
               ))}
             </div>
             {d.pricing.note && <p className="mt-6 max-w-3xl text-sm text-muted">{d.pricing.note}</p>}
+            <CtaBand variant="inline" title="Not sure which tier fits?" body="We scope it against your audit, not a package." />
           </div>
         </section>
       )}
@@ -283,6 +288,8 @@ export function ContentPage({ data: d }: { data: ContentPageData }) {
           </div>
         </section>
       )}
+
+      <CtaBand variant="dark" title={isProvider ? "Find the patients you are already losing." : "Find the customers you are already losing."} body="Written findings in one week. Or talk to us now on a call or WhatsApp." />
 
       {d.faqs?.length ? (
         <section className={SEC}>

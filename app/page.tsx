@@ -8,6 +8,7 @@ import { QueueMock } from "@/components/QueueMock";
 import { Stages } from "@/components/Stages";
 import { LeakEstimator } from "@/components/LeakEstimator";
 import { LeadForm } from "@/components/LeadForm";
+import { CtaBand } from "@/components/CtaBand";
 import { PRICE, SITE } from "@/lib/site";
 
 const TITLE = "Monk Mantra | Healthcare MarTech Studio for doctors, clinics and hospitals";
@@ -231,6 +232,8 @@ export default function Home() {
         </div>
       </section>
 
+      <CtaBand title="Not sure which plan fits your practice?" body="Tell us your practice and city. We send written findings within a week, with the plan and price we would recommend." />
+
       {/* Statement and the patient flow, on the dark band */}
       <section className={`panel-dark ${PANEL}`}>
         <div className={`py-16 lg:py-24 ${WRAP}`}>
@@ -344,6 +347,8 @@ export default function Home() {
           ))}
         </ol>
       </section>
+
+      <CtaBand variant="dark" title="Start with the audit. Keep it either way." body="Your search visibility, ad waste and the steps where enquiries stall, in writing within a week." />
 
       {/* FAQ */}
       <section aria-labelledby="faq-h" className="border-t border-line">

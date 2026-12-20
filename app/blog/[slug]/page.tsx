@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { fmtDate, getPost, getPosts, nextStepFor } from "@/lib/posts";
+import { CtaBand } from "@/components/CtaBand";
 import { SITE } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -49,12 +50,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </header>
         <div className="border-t border-line">
           <div className="mx-auto grid max-w-[1320px] gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,68ch)_1fr] lg:gap-20 lg:px-10 lg:py-20">
-            <div className="post-body" dangerouslySetInnerHTML={{ __html: p.html }} />
+            <div>
+              <div className="post-body" dangerouslySetInnerHTML={{ __html: p.html }} />
+              <CtaBand variant="inline" title={p.category && !/health/i.test(p.category) ? "Want this done for your business?" : "Want this done for your practice?"} body="Get written findings in one week." />
+            </div>
             {next && (
               <aside className="self-start rounded-3xl border border-line bg-ink-2 p-7 lg:sticky lg:top-28">
                 <p className="text-sm text-muted">{p.category && !/health/i.test(p.category) ? "Want this done for your business?" : "Want this done for your practice?"}</p>
                 <Link href={next.href} className="mt-3 block text-xl font-semibold text-paper hover:text-gold">{next.title}</Link>
-                <Link href="/get-started" className="mt-6 inline-block rounded-full bg-paper px-5 py-2.5 text-sm font-semibold text-ink">Get a free audit</Link>
+                <Link href="/get-started#audit-form" className="btn-primary mt-6 px-5 py-2.5 text-sm">Request a free audit</Link>
               </aside>
             )}
           </div>
