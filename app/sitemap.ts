@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import { TOPICS, getPosts } from "@/lib/posts";
 
 const ROUTES: [string, number][] = [
-  ["/", 1], ["/get-started", 0.7], ["/platform", 0.6], ["/case-studies", 0.7],
+  ["/", 1], ["/get-started", 0.7], ["/platform", 0.6], ["/case-studies", 0.7], ["/revenue-leak-estimator", 0.6],
   ["/healthcare-marketing", 0.8], ["/healthcare-marketing/doctors", 0.75], ["/healthcare-marketing/clinics", 0.75],
   ["/healthcare-marketing/hospitals", 0.75], ["/healthcare-marketing/seo-for-doctors", 0.75], ["/healthcare-marketing/local-seo-for-clinics", 0.75],
   ["/healthcare-marketing/google-ads-for-doctors", 0.75], ["/healthcare-marketing/reputation-management", 0.75], ["/healthcare-marketing/patient-acquisition", 0.75],

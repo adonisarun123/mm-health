@@ -52,7 +52,7 @@ const data: ContentPageData = {
     { label: "The core economics", value: "Acquiring a donor costs far more than retaining one, so recurring giving decides whether the programme funds itself" },
     { label: "Domestic giving", value: "Retail appeals commonly reference 80G tax deduction eligibility" },
     { label: "Foreign donations", value: "Require FCRA registration; all foreign contribution must first be received into a designated FCRA account at State Bank of India, New Delhi Main Branch" },
-    { label: "Starting from", value: "₹10,000 per month; smaller organisations are often better served by a fixed-scope setup project" },
+    { label: "Starting from", value: "₹20,000 per month; smaller organisations are often better served by a fixed-scope setup project" },
     { label: "Data law", value: "DPDP Act 2023, Rules notified November 2025 — donor and beneficiary data both need a lawful basis and a consent record" },
   ],
 

@@ -22,6 +22,9 @@ const inr = (n: number) => {
   return `₹${(Math.round(n / 100) * 100).toLocaleString("en-IN")}`;
 };
 
+/** Share of the summed leaks treated as recoverable at the low end of the range. */
+const LOW_SHARE = 0.6;
+
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 function NumberControl({
@@ -29,14 +32,14 @@ function NumberControl({
 }: { label: string; value: number; onChange: (v: number) => void; range: typeof ENQ; prefix?: string; id: string }) {
   const set = (v: number) => onChange(clamp(Math.round(v / range.step) * range.step, range.min, range.max));
   const big = value >= 1000 ? 10 : 1;
-  const btn = "grid size-11 shrink-0 place-items-center rounded-full border border-line text-lg text-paper transition-colors hover:border-muted disabled:opacity-40";
+  const btn = "grid size-11 shrink-0 place-items-center rounded-full border border-field text-lg text-paper transition-colors hover:border-paper disabled:opacity-40";
   return (
     <div className="mt-8">
       <div className="flex items-center justify-between gap-3">
         <label htmlFor={id} className="text-sm text-muted">{label}</label>
         <div className="flex items-center gap-2">
           <button type="button" className={btn} aria-label={`Decrease ${label.toLowerCase()}`} disabled={value <= range.min} onClick={() => set(value - range.step * big)}>−</button>
-          <div className="flex h-11 items-center rounded-xl border border-line bg-ink px-3 focus-within:border-gold">
+          <div className="flex h-11 items-center rounded-xl border border-field bg-ink px-3 focus-within:border-gold">
             {prefix && <span className="text-muted">{prefix}</span>}
             <input
               id={id}
@@ -85,7 +88,9 @@ export function LeakEstimator() {
       { k: "Nearby demand not captured", n: local, note: "About" },
     ].map((x) => ({ ...x, v: x.n * val }));
     const total = rows.reduce((s, x) => s + x.v, 0);
-    return { rows, low: total * 0.6, high: total * 1.15, max: Math.max(...rows.map((x) => x.v)) };
+    // The three amounts can overlap (an unanswered enquiry might also have been a no-show), and no
+    // practice closes every leak. So the low end assumes 60% of the sum is recoverable, the high end all of it.
+    return { rows, total, low: total * LOW_SHARE, high: total, max: Math.max(...rows.map((x) => x.v)) };
   }, [enq, val]);
 
   const pick = (t: T) => {
@@ -98,8 +103,9 @@ export function LeakEstimator() {
     <section id="estimator" aria-labelledby="est-h" className="mx-3 scroll-mt-24 overflow-hidden rounded-[28px] bg-ink-2 sm:mx-4">
       <div className="mx-auto grid max-w-[1320px] gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:px-10 lg:py-24">
         <div>
-          <h2 id="est-h" className="display text-4xl sm:text-5xl">What is your practice losing each month?</h2>
-          <p className="mt-6 max-w-lg text-lg text-muted">Three inputs. No email required. An estimate, not a measurement; the free audit measures yours.</p>
+          <p className="text-sm font-semibold text-gold">India example, in rupees</p>
+          <h2 id="est-h" className="display mt-3 text-4xl sm:text-5xl">What is your practice losing each month?</h2>
+          <p className="mt-6 max-w-lg text-lg text-muted">Three inputs. No email required. An estimate, not a measurement; the free audit measures yours. Outside India? We scope your market on a call instead.</p>
 
           <fieldset className="mt-10">
             <legend className="text-sm text-muted">Practice type</legend>
@@ -124,15 +130,15 @@ export function LeakEstimator() {
 
         <div className="card p-6 sm:p-10" aria-live="polite">
           <p className="text-sm text-muted">Estimated recoverable revenue each month</p>
-          <p className="display-condensed mt-3 text-5xl text-gold tabular-nums sm:text-7xl">
-            {inr(r.low)} to {inr(r.high)}
+          <p className="display-condensed mt-3 text-[2.6rem] leading-[1.05] text-gold tabular-nums sm:text-6xl">
+            <span className="whitespace-nowrap">{inr(r.low)}</span> to <span className="whitespace-nowrap">{inr(r.high)}</span>
           </p>
           <ul className="mt-10 space-y-6">
             {r.rows.map((x) => (
               <li key={x.k}>
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-paper">{x.k}</span>
-                  <span className="tabular-nums text-paper">{inr(x.v)}</span>
+                  <span className="whitespace-nowrap tabular-nums text-paper">{inr(x.v)}</span>
                 </div>
                 <div className="mt-2 h-1.5 rounded-full bg-ink-3">
                   <div className="h-1.5 rounded-full bg-leak transition-[width] duration-500" style={{ width: `${(x.v / r.max) * 100}%` }} />
@@ -141,12 +147,19 @@ export function LeakEstimator() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-sm leading-relaxed text-muted">
+          <div className="mt-8 rounded-xl bg-ink-2 p-4 text-sm leading-relaxed text-paper">
+            <p className="font-semibold">How the range is worked out</p>
+            <p className="mt-1.5 text-muted">
+              The three amounts add up to <span className="whitespace-nowrap font-semibold text-paper">{inr(r.total)}</span>. That is the top of the range: every leak closed. They can overlap, because one patient may fall into two of them, and no practice closes every gap, so the bottom of the range counts {Math.round(LOW_SHARE * 100)}% of the total.
+            </p>
+          </div>
+          <p className="mt-6 text-sm leading-relaxed text-muted">
             Assumes a quarter of first contacts go unanswered, about half of answered enquiries book, a 22% no-show rate and a 20% local search gap, figures typical of Indian outpatient settings. Yours will differ.
           </p>
-          <a href="#audit" className="mt-8 inline-flex min-h-11 items-center rounded-full bg-paper px-6 font-semibold text-ink hover:-translate-y-px">
+          <a href={`/get-started?type=${type}&enq=${enq}&val=${val}#audit-form`} className="btn-primary mt-8 px-6">
             Measure my real numbers
           </a>
+          <p className="mt-3 text-sm text-muted">Your inputs come with you as an editable note. You choose whether to attach them.</p>
         </div>
       </div>
     </section>

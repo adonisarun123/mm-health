@@ -32,8 +32,6 @@ const data: ContentPageData = {
   h1: "Twelve services, and which problem each one actually solves",
   answer:
     "Monk Mantra runs the full marketing stack — search, paid media, content, email, social, conversion, automation, analytics and web — and builds custom software alongside it. The useful question is not which services we offer but which one fits the problem you have, so this page answers that first.",
-  subhead:
-    "Most agency service pages are a menu. This one is a diagnostic, because buying the wrong service is more expensive than buying nothing.",
   heroBullets: [
     "One team across marketing and engineering",
     "Flat retainers, never a percentage of ad spend",
@@ -46,10 +44,21 @@ const data: ContentPageData = {
   keyFacts: [
     { label: "Sectors", value: "D2C and ecommerce, SaaS, healthcare, hospitality, real estate, education, financial, professional services, manufacturing, nonprofit" },
     { label: "Engagement shape", value: "Marketing on a flat monthly retainer; software on fixed-price scopes" },
-    { label: "Starting from", value: "₹10,000 per month, scaling with scope and sector" },
+    { label: "Starting from", value: "₹20,000 per month in India (₹18,000 for an individual doctor), scaling with scope and sector" },
     { label: "Minimum commitment", value: "Three months on marketing retainers, then month to month" },
-    { label: "Based in", value: "Bengaluru, working with clients across India, UAE, UK and US" },
+    { label: "Markets", value: "Based in Bengaluru, India. We work with teams in India, the UAE, the UK and the US; scope and pricing outside India are set on a call" },
   ],
+
+  shortcuts: {
+    title: "What do you need help with?",
+    intro: "Start with the problem. Each route leads to an example, a scoped service and its starting price. The full list follows below.",
+    items: [
+      { need: "More people finding us", label: "Search & ads", href: "/services/seo-organic-growth", detail: "Search, maps and paid campaigns" },
+      { need: "More enquiries becoming visits or sales", label: "Bookings", href: "/services/conversion-optimization", detail: "Follow-ups, reminders and the booking path" },
+      { need: "A new website or tool", label: "Development", href: "/services/web-design-development", detail: "Websites, booking systems and custom tools" },
+      { need: "Knowing which channels work", label: "Analytics", href: "/services/analytics-reporting", detail: "Tracking and monthly reporting by source" },
+    ],
+  },
 
   pains: {
     title: "Buy the service that matches the problem",
@@ -285,7 +294,7 @@ const data: ContentPageData = {
     {
       question: "What does a retainer typically cost?",
       answer:
-        "Marketing retainers start from ₹10,000 per month and scale with scope, sector and how much production is included. A single-location business sits at the lower end, a multi-location brand or a national programme at the higher. Custom software is quoted separately as a fixed-price build, starting from about ₹15,000 for a single tool. We scope against what your business can actually service rather than selling a package.",
+        "Marketing retainers start from ₹20,000 per month in India (₹18,000 for an individual doctor) and scale with scope, sector and how much production is included. A single-location business sits at the lower end, a multi-location brand or a national programme at the higher. Custom software is quoted separately as a fixed-price build, starting from about ₹15,000 for a single tool. We scope against what your business can actually service rather than selling a package.",
     },
     {
       question: "Which sectors do you work in?",

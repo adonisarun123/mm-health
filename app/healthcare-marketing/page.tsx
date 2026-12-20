@@ -53,8 +53,18 @@ const data: ContentPageData = {
     { label: "Typical first results", value: "Local visibility and call volume shift in 6–10 weeks; organic compounding from month 4" },
     { label: "Also built in-house", value: "Booking systems, patient CRMs, WhatsApp reminders, dashboards" },
     { label: "Starting from", value: "₹18,000 per month for a doctor, ₹30,000 for a clinic; custom tools from ₹15,000" },
-    { label: "Based in", value: "Bengaluru, India — working with practices across India, UAE, UK and US" },
+    { label: "Markets", value: "Based in Bengaluru, India. We work with teams in India, the UAE, the UK and the US. The rules on this page are India's" },
   ],
+
+  shortcuts: {
+    title: "Which kind of practice are you?",
+    intro: "Choose first; each page shows the workflow that matters most for that kind of practice, and its starting price.",
+    items: [
+      { need: "Individual doctor", label: "Doctors", href: "/healthcare-marketing/doctors", detail: "Patients find you by name and speciality, not the hospital switchboard · from ₹18,000/month" },
+      { need: "Clinic", label: "Clinics", href: "/healthcare-marketing/clinics", detail: "A missed call becomes a WhatsApp follow-up before the patient rings the next clinic · from ₹30,000/month" },
+      { need: "Hospital", label: "Hospitals", href: "/healthcare-marketing/hospitals", detail: "Enquiries and visits reported by branch, department and doctor · from ₹50,000/month" },
+    ],
+  },
 
   pains: {
     title: "Why healthcare marketing fails more often than it works",

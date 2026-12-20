@@ -11,6 +11,9 @@ export const SITE = {
   whatsapp: "https://wa.me/917090124000",
   booking: "https://tidycal.com/monk-mantra/client-onboarding-and-discovery-sessions",
   city: "Bengaluru, India",
+  /** One service-area statement, used word for word in the footer, About and Contact. */
+  markets: "Based in Bengaluru, India. We work with teams in India, the UAE, the UK and the US. Ask us about scope and pricing for your market.",
+  timezone: "India Standard Time (UTC+5:30)",
   meddeskos: "https://meddeskos.com",
   /** Same GA4 property as the old site, so reporting continues unbroken. */
   ga4: "G-Z5S619DME1",
@@ -41,12 +44,15 @@ export const PRICE = {
   hospitalTool: "₹75,000",
 } as const;
 
+/** Notes lives in the footer; service pages link the relevant articles. */
 export const NAV = [
   { label: "Healthcare", href: "/healthcare-marketing" },
   { label: "Services", href: "/services" },
-  { label: "Industries", href: "/industries" },
   { label: "How we measure", href: "/case-studies" },
-  { label: "Notes", href: "/blog" },
+  { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+/** One label for the main call to action, everywhere. */
+export const AUDIT_LABEL = "Request a free audit";

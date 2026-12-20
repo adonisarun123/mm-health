@@ -50,7 +50,7 @@ const data: ContentPageData = {
     { label: "Common thread", value: "Reported on the commercial event — order, booking, site visit, enrolment, appointment — not on leads" },
     { label: "Regulatory frameworks we work inside", value: "MCI Code of Ethics, Drugs and Magic Remedies Act, RERA, SEBI advertisement code, CCPA guidelines, FCRA, BCI Rule 36" },
     { label: "Data law throughout", value: "Digital Personal Data Protection Act 2023, Rules notified November 2025" },
-    { label: "Starting from", value: "₹10,000 per month depending on sector; every engagement is scoped, not packaged" },
+    { label: "Starting from", value: "₹20,000 per month in India depending on sector; every engagement is scoped, not packaged" },
     { label: "Where we say no", value: "Any sector where the only available lever is a claim we cannot substantiate" },
   ],
 

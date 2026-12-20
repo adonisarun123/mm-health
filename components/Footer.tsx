@@ -36,8 +36,8 @@ const COLS = [
       ["Analytics and reporting", "/services/analytics-reporting"],
       ["AI marketing strategy", "/services/ai-marketing-strategy"],
       ["How we measure results", "/case-studies"],
-      ["Revenue leak estimator", "/#estimator"],
-      ["Free growth audit", "/get-started"],
+      ["Revenue leak estimator", "/revenue-leak-estimator"],
+      ["Request a free audit", "/get-started"],
     ],
   },
   {
@@ -58,12 +58,13 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div className="max-w-sm">
             <p className="text-lg leading-snug text-paper">
-              A performance marketing and software team for Indian businesses. We get you found, fix what happens after the enquiry, and report in customers, not clicks.
+              A marketing and software studio for healthcare practices and growing businesses. We get you found, fix what happens after the enquiry, and report in patients and customers, not clicks.
             </p>
             <div className="mt-6 text-muted">
               <a className="flex min-h-11 items-center hover:text-paper" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-              <a className="flex min-h-11 items-center hover:text-paper" href={SITE.phoneHref}>{SITE.phone}</a>
-              <p>Serving India from {SITE.city}</p>
+              <a className="flex min-h-11 items-center hover:text-paper" href={SITE.phoneHref}>Call {SITE.phone}</a>
+              <a className="flex min-h-11 items-center hover:text-paper" href={SITE.whatsapp}>WhatsApp us</a>
+              <p className="mt-2 text-sm leading-relaxed">{SITE.markets}</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">

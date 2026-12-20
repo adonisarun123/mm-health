@@ -100,7 +100,7 @@ export function FeatureCard({ p }: { p: CardPost }) {
       <Cover topic={p.topic} seed={p.slug + "lead"} className="min-h-56 md:min-h-full" />
       <div className="flex flex-col p-7 sm:p-10">
         <div className="flex items-center gap-3">
-          <span className="rounded-full bg-paper px-3 py-1 text-xs font-semibold text-ink">Latest</span>
+          <span className="rounded-full bg-paper px-3 py-1 text-xs font-semibold text-ink">Featured</span>
           <TopicTag topic={p.topic} />
         </div>
         <h2 className="display mt-5 text-3xl transition-colors group-hover:text-gold sm:text-4xl">{p.title}</h2>

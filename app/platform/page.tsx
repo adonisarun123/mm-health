@@ -20,7 +20,7 @@ const data: ContentPageData = {
   answer:
     "MedDeskOS is the cloud clinic system under every Monk Mantra engagement. It runs the queue, notes, prescriptions, billing and analytics for Indian outpatient practices, and every booking arrives with its source attached. That is how we report cost per patient who turned up, instead of clicks.",
   subhead:
-    "Marketing tools see the search, the website visit and the enquiry. Only the clinic's own system sees whether the patient arrived, what was billed, and whether they came back. We run both halves on one system so the trail never goes cold.",
+    "Already have a medical record system? It can stay: we check whether it supports an integration, and where it does not, we report from your existing records. Marketing tools see the search, the website visit and the enquiry. Only the clinic's own system sees whether the patient arrived, what was billed, and whether they came back. We run both halves on one system so the trail never goes cold.",
   heroBullets: [
     "Live queue shared by reception and consult room",
     "SOAP notes, ICD-10 and A5 prescriptions",

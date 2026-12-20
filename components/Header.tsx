@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { NAV, SITE } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
+import { AUDIT_LABEL, NAV, SITE } from "@/lib/site";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -17,6 +18,15 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    // Escape closes the menu from anywhere inside it and hands focus back to the toggle.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      trigger.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
@@ -45,11 +55,12 @@ export function Header() {
             href="/get-started"
             className="btn-primary hidden px-5 text-sm sm:inline-flex lg:min-h-10"
           >
-            Get a free audit
+            {AUDIT_LABEL}
           </Link>
           <button
+            ref={trigger}
             type="button"
-            className="grid size-10 place-items-center rounded-full border border-line bg-white lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-field bg-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -76,13 +87,13 @@ export function Header() {
           </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/get-started" onClick={() => setOpen(false)} className="btn-primary px-6 py-3">
-              Get a free audit
+              {AUDIT_LABEL}
             </Link>
-            <a href={SITE.whatsapp} className="inline-flex min-h-11 items-center justify-center rounded-full border border-paper px-6 py-3 font-semibold text-paper">
-              WhatsApp {SITE.phone}
+            <a href={SITE.phoneHref} className="inline-flex min-h-11 items-center justify-center rounded-full border border-paper px-6 py-3 font-semibold text-paper">
+              Call {SITE.phone}
             </a>
-            <a href={SITE.phoneHref} className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-6 py-3 text-paper">
-              Call us
+            <a href={SITE.whatsapp} className="inline-flex min-h-11 items-center justify-center rounded-full border border-field px-6 py-3 text-paper">
+              WhatsApp us
             </a>
           </div>
         </nav>

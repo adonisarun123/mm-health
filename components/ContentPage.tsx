@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ContentPageData } from "@/lib/page-schema";
-import { SITE } from "@/lib/site";
+import { AUDIT_LABEL, SITE } from "@/lib/site";
 import { LeadForm } from "./LeadForm";
 
 const abs = (p: string) => (p.startsWith("http") ? p : `${SITE.url}${p}`);
@@ -57,7 +57,8 @@ function Head({ title, intro }: { title: string; intro?: string }) {
 }
 
 export function ContentPage({ data: d }: { data: ContentPageData }) {
-  const primary = d.primaryCta || { label: "Get a free growth audit", href: "/get-started" };
+  // One audit label site-wide; older page data still says "Get a free … audit".
+  const primary = !d.primaryCta || /free .*audit/i.test(d.primaryCta.label) ? { label: AUDIT_LABEL, href: d.primaryCta?.href || "/get-started" } : d.primaryCta;
   const secondary = d.secondaryCta;
   const isProvider = /^\/(healthcare-marketing|custom-tools)/.test(d.path);
 
@@ -92,8 +93,8 @@ export function ContentPage({ data: d }: { data: ContentPageData }) {
                 </ul>
               ) : null}
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href={primary.href} className="rounded-full bg-paper px-7 py-3.5 font-semibold text-ink transition-transform hover:-translate-y-px">{primary.label}</Link>
-                {secondary && <Link href={secondary.href} className="rounded-full border border-line px-7 py-3.5 text-paper hover:border-paper">{secondary.label}</Link>}
+                <Link href={primary.href} className="btn-primary px-7 py-3">{primary.label}</Link>
+                {secondary && <Link href={secondary.href} className="inline-flex min-h-11 items-center rounded-full border border-field px-7 py-3 text-paper hover:border-paper">{secondary.label}</Link>}
               </div>
             </div>
 
@@ -114,9 +115,38 @@ export function ContentPage({ data: d }: { data: ContentPageData }) {
         </div>
       </section>
 
+      {d.shortcuts && (
+        <section aria-labelledby="shortcuts-h" className="border-t border-line">
+          <div className={`${WRAP} py-14 lg:py-20`}>
+            <div className="rounded-3xl bg-ink-2 p-6 sm:p-10">
+              <h2 id="shortcuts-h" className="display text-3xl sm:text-4xl">{d.shortcuts.title}</h2>
+              {d.shortcuts.intro && <p className="mt-3 max-w-2xl text-muted">{d.shortcuts.intro}</p>}
+              <ul className="mt-6 divide-y divide-line border-t border-line">
+                {d.shortcuts.items.map((it) => (
+                  <li key={it.need}>
+                    <Link href={it.href} className="group grid min-h-14 items-center gap-1 py-4 sm:grid-cols-[1fr_auto] sm:gap-6">
+                      <span>
+                        <span className="block font-semibold text-paper">{it.need}</span>
+                        {it.detail && <span className="mt-0.5 block text-sm text-muted">{it.detail}</span>}
+                      </span>
+                      <span className="inline-flex items-center gap-2 font-semibold text-gold">{it.label} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
       {d.stats && (
-        <section className="border-t border-line">
-          {d.stats.title && <div className={`${WRAP} pt-20`}><Head title={d.stats.title} intro={d.stats.intro} /></div>}
+        <section id={d.stats.id} className="scroll-mt-24 border-t border-line">
+          {d.stats.title && (
+            <div className={`${WRAP} pt-20`}>
+              {d.stats.label && <p className="mb-4 inline-flex rounded-full bg-ink-3 px-3 py-1 text-sm font-semibold text-gold">{d.stats.label}</p>}
+              <Head title={d.stats.title} intro={d.stats.intro} />
+            </div>
+          )}
           <dl className={`${WRAP} grid grid-cols-2 gap-px lg:grid-cols-4 ${d.stats.title ? "py-14" : "py-0"}`}>
             {d.stats.items.map((s) => (
               <div key={s.label} className="py-8 pr-4">

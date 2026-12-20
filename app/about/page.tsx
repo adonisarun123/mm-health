@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Monk Mantra",
@@ -31,10 +32,10 @@ export default function About() {
           <h1 className="display max-w-[16ch] text-5xl sm:text-7xl">A marketing and engineering team for growing businesses.</h1>
           <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:gap-16">
             <p className="text-xl leading-relaxed text-paper">
-              Monk Mantra helps Indian businesses get found, turn enquiries into customers, and see what each one cost to reach. We work across ten sectors, from D2C and SaaS to hospitality, property, education and healthcare.
+              Monk Mantra helps businesses and healthcare practices get found, turn enquiries into customers, and see what each one cost to reach. We work across ten sectors, from D2C and SaaS to hospitality, property, education and healthcare.
             </p>
             <p className="text-lg leading-relaxed text-muted">
-              We are based in Bengaluru and led by Arun Mahendran, who has worked in search for more than twenty years. The team pairs search, paid media and content specialists with engineers, so the fix for a lost sale gets built rather than recommended.
+              Monk Mantra is led by Arun Mahendran, who has worked in search for more than twenty years. The team pairs search, paid media and content specialists with engineers, so the fix for a lost sale gets built rather than recommended. {SITE.markets}
             </p>
           </div>
         </div>

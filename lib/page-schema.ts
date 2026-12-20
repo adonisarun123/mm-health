@@ -89,7 +89,10 @@ export interface ContentPageData {
   /** "Key facts" table — highly extractable by answer engines. */
   keyFacts?: FactRow[];
 
-  stats?: { title?: string; intro?: string; items: Stat[] };
+  /** Problem-first shortcuts shown straight under the hero: "what do you need help with?" */
+  shortcuts?: { title: string; intro?: string; items: { need: string; label: string; href: string; detail?: string }[] };
+  /** `id` makes the block linkable; `label` marks illustrative figures, e.g. "Sample data". */
+  stats?: { id?: string; label?: string; title?: string; intro?: string; items: Stat[] };
   pains?: { title: string; intro?: string; items: PainPoint[] };
   offerings?: { title: string; intro?: string; items: Card[] };
   process?: { title: string; intro?: string; items: Step[] };

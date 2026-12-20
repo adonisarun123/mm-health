@@ -41,7 +41,7 @@ const data: ContentPageData = {
     "No numbers we cannot evidence",
   ],
   primaryCta: { label: "Get a free growth audit", href: "/get-started" },
-  secondaryCta: { label: "Ask for a client reference", href: "/contact" },
+  secondaryCta: { label: "Request a client reference", href: "/contact?purpose=reference" },
 
   keyFacts: [
     { label: "What we report", value: "Enquiries, qualified leads, sales or bookings, cost per customer" },
@@ -52,30 +52,44 @@ const data: ContentPageData = {
     { label: "Baselines", value: "Measured before launch, so change is evidenced rather than asserted" },
   ],
 
-  pains: {
-    title: "Why most agency case studies are worthless",
+  stats: {
+    id: "sample-report",
+    label: "Sample data",
+    title: "How many enquiries led to visits?",
     intro:
-      "You have read a hundred of them and learned nothing. There are four structural reasons for that, and they are worth naming plainly.",
+      "This is the headline of the monthly report, using the same sample figures as our homepage. The rate is 268 attended visits divided by 412 enquiries. Every figure is broken down by source, branch and doctor in the full report.",
+    items: [
+      { value: "412", label: "Enquiries", note: "Calls, forms and WhatsApp messages" },
+      { value: "268", label: "Attended visits", note: "Matched to an enquiry at check-in" },
+      { value: "65.0%", label: "Enquiry-to-visit rate", note: "268 ÷ 412" },
+      { value: "₹310", label: "Cost per visit", note: "Spend ÷ attended visits" },
+    ],
+  },
+
+  pains: {
+    title: "How to read our reports",
+    intro:
+      "Four rules apply to every number we send you, so you can check a report rather than take it on trust.",
     items: [
       {
-        problem: "The percentage has no denominator",
+        problem: "Counts come before percentages",
         fix:
-          "A 340% increase from three leads to thirteen is technically accurate and completely uninformative. We report absolute numbers alongside any rate, or we do not report the rate.",
+          "\"Enquiries rose from 3 to 13\" makes the scale clear; the same change written as a 333% increase does not. We give the counts and the denominator alongside any rate, or we leave the rate out.",
       },
       {
-        problem: "The metric chosen is the one that moved",
+        problem: "The metric is agreed before work starts",
         fix:
-          "Agencies pick whichever number looked best after the fact. A metric agreed at the start and reported every month, whether or not it moved, is the only kind worth reading.",
+          "We agree the measure at the start, usually attended visits or sales, and report it every month whether or not it moved.",
       },
       {
-        problem: "The result is not attributable to the work",
+        problem: "Results are kept apart from other causes",
         fix:
-          "A business that opened a second branch, hired two salespeople and ran a campaign will attribute the growth to the campaign. We instrument attribution before launch so the claim can survive scrutiny.",
+          "A new branch, a new doctor or a change in ad spend can move the numbers too. The report records them next to the result, with the source of each figure.",
       },
       {
-        problem: "The client cannot be contacted",
+        problem: "You can speak to a client",
         fix:
-          "An anonymised case study with impressive figures and no verifiable source is a marketing asset, not evidence. Ask any agency for a reference call before you sign. We will provide one.",
+          "Ask for a reference and we will connect you with a client in a comparable situation, so you can hear how the work runs in practice.",
       },
     ],
   },
@@ -206,7 +220,7 @@ const data: ContentPageData = {
         heading: "What we will give you instead",
         paragraphs: [
           "Before you commit to anything, you can have a written audit of your current position — search visibility, ad waste, enquiry-to-sale friction and reputation — specific to your business and your market. It is the same document we would use to plan the first ninety days, and you keep it whether or not you hire us.",
-          "You can also speak to a current client. That conversation will tell you more about how an agency actually behaves in month seven than any case study written by its own marketing team.",
+          "You can also speak to a current client about how the work runs month to month.",
         ],
         bullets: [
           "A written audit of your current position, yours to keep",
@@ -234,7 +248,7 @@ const data: ContentPageData = {
     {
       question: "Can I speak to one of your current clients?",
       answer:
-        "Yes. Ask, and we will connect you with a client in a comparable situation — similar sector, similar problem — so the conversation is actually useful. We would encourage you to ask this of every agency you are considering, and to notice which ones find a reason not to.",
+        "Yes. Request a reference and we will connect you with a client in a comparable situation — similar sector, similar problem — so the conversation is useful.",
     },
     {
       question: "What results should I realistically expect, and when?",
@@ -271,10 +285,10 @@ const data: ContentPageData = {
   },
 
   cta: {
-    title: "Ask us for the audit, and for a reference",
-    body: "Two things worth asking every agency you consider. We will give you a written audit of your current position, and put you on a call with a current client.",
+    title: "Request the audit, or a reference",
+    body: "We will give you a written audit of your current position, and on request put you on a call with a current client.",
     primary: { label: "Get the free audit", href: "/get-started" },
-    secondary: { label: "Request a reference call", href: "/contact" },
+    secondary: { label: "Request a client reference", href: "/contact?purpose=reference" },
   },
 
   schema: {
