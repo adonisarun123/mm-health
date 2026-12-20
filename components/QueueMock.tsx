@@ -38,7 +38,7 @@ export function QueueMock() {
         </div>
       </div>
       {/* The detail the marketing depends on: each booking keeps its source. */}
-      <div className="relative z-10 -mt-3 ml-5 hidden w-64 rounded-2xl border border-line bg-white p-4 shadow-[0_24px_50px_-28px_rgba(72,0,114,.5)] sm:block">
+      <div className="float relative z-10 -mt-3 ml-5 hidden w-64 rounded-2xl border border-line bg-white p-4 shadow-[0_24px_50px_-28px_rgba(72,0,114,.5)] sm:block">
         <p className="flex items-center gap-2 text-xs font-semibold text-gold"><Icon name="check" className="size-4" />Booking received</p>
         <p className="mt-1.5 text-sm text-paper">Source kept with the record: <span className="font-semibold">Google profile</span></p>
       </div>
