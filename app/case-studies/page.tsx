@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Case Studies & How We Measure",
   description:
     "How Monk Mantra diagnoses and fixes growth problems — the six engagement patterns we see most, the metrics we report against",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     url: "/case-studies",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/case-studies",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ContentPageData } from "@/lib/page-schema";
 import { AUDIT_LABEL, SITE } from "@/lib/site";
+import { lastModified } from "@/lib/seo";
 import { CtaBand } from "./CtaBand";
 import { LeadForm } from "./LeadForm";
 
@@ -35,7 +36,8 @@ function buildSchema(d: ContentPageData) {
     });
   }
   out.push({
-    "@context": "https://schema.org", "@type": "WebPage", url: abs(d.path), name: d.h1, description: d.answer, inLanguage: "en-IN",
+    "@context": "https://schema.org", "@type": "WebPage", "@id": `${abs(d.path)}#webpage`, url: abs(d.path), name: d.h1, description: d.answer, inLanguage: "en-IN",
+    ...(lastModified(d.path) ? { dateModified: lastModified(d.path) } : {}),
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["#answer-summary", "h1"] },
   });
   if (d.faqs?.length)

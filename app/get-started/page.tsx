@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { FocusOnHash } from "@/components/FocusOnHash";
 import { LeadForm } from "@/components/LeadForm";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Request a free audit",
   description: "A written audit of your search visibility, ad waste and enquiry-to-visit friction. Findings in one week, yours to keep.",
   alternates: { canonical: "/get-started" },
-};
+});
 
 const TYPE_LABEL: Record<string, string> = { doctor: "Individual doctor", clinic: "Clinic", hospital: "Hospital" };
 

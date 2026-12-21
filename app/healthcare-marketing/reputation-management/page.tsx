@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Reputation Management for Doctors",
   description:
     "Healthcare reputation management done ethically: honest review generation at the right moment, confidentiality-safe responses",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/healthcare-marketing/reputation-management",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/healthcare-marketing/reputation-management",

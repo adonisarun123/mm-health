@@ -1,0 +1,42 @@
+name: IndexNow
+
+# After every push to main: wait until Vercel has the new commit live, then submit only the
+# pages whose content changed (their date moved in lib/lastmod.json).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every page, not just changed ones"
+        type: boolean
+        default: false
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check page dates were updated in this push
+        run: node scripts/lastmod.mjs --check || echo "::warning::lib/lastmod.json is stale; a commit skipped the pre-commit hook. Run 'node scripts/lastmod.mjs' and commit."
+      - name: Submit changed pages
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.all }}" = "true" ]; then
+              node scripts/indexnow.mjs --all --wait-for "$GITHUB_SHA"
+            else
+              node scripts/indexnow.mjs --from "$(git rev-parse HEAD~1)" --to "$GITHUB_SHA" --wait-for "$GITHUB_SHA"
+            fi
+          else
+            node scripts/indexnow.mjs --from "${{ github.event.before }}" --to "$GITHUB_SHA" --wait-for "$GITHUB_SHA"
+          fi

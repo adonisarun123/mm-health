@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Hospitality & Travel Marketing",
   description:
     "Shift the booking mix toward direct without losing OTA visibility — for hotels, resorts, homestays and boutique properties across India.",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     url: "/industries/hospitality",
     type: "website",
   },
-};
+});
 
 export default function HospitalityLayout({
   children,

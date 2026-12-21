@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Email Marketing Services",
   description:
     "Lifecycle email built on real deliverability engineering: SPF, DKIM and DMARC, list hygiene, behavioural segmentation and flows that earn revenue.",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/services/email-marketing",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/services/email-marketing",

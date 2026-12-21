@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "PPC Management Services",
   description:
     "Google and Meta ads managed to buy customers, not clicks. Account restructure, wasted-spend removal, conversion quality over volume, and reporting you can audit.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/services/ppc-management",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/services/ppc-management",

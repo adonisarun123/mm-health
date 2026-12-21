@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Patient Appointment Booking System",
   description:
     "A custom online appointment booking system for doctors, clinics and hospitals in India. Real slot rules, multi-doctor and multi-branch",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     url: "/custom-tools/patient-appointment-booking-system",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/custom-tools/patient-appointment-booking-system",

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
-  title: "MedDeskOS: clinic EMR, queue and billing that marketing can measure",
+export const metadata: Metadata = withSeo({
+  title: "MedDeskOS: Clinic EMR, Queue and Billing Software",
   description:
     "MedDeskOS is the front desk and EMR under every Monk Mantra engagement: queue, notes, prescriptions, billing and analytics, with every booking carrying its source. DPDP-compliant, ABDM-ready.",
   alternates: { canonical: "/platform" },
-};
+});
 
 const data: ContentPageData = {
   path: "/platform",

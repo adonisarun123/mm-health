@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Healthcare Marketing Agency",
   description:
     "Monk Mantra is a healthcare marketing agency for doctors, clinics and hospitals in India. Compliant SEO, Google Ads",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/healthcare-marketing",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/healthcare-marketing",

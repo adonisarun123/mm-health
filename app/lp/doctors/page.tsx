@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Image from "next/image";
 import { LpLeadForm } from "@/components/LpLeadForm";
 import { PRICE, SITE } from "@/lib/site";
@@ -7,13 +8,13 @@ import { PRICE, SITE } from "@/lib/site";
  * Ads landing page for individual doctors (Google / Meta campaigns). No site navigation,
  * one offer, one form. Kept out of the index so it never competes with /healthcare-marketing/doctors.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Make your expertise more visible",
   description:
     "Personal websites, easier appointments and a consistent professional identity for doctors. Request a free visibility review from Monk Mantra.",
   alternates: { canonical: "/lp/doctors" },
   robots: { index: false, follow: false },
-};
+});
 
 const LP_EMAIL = "arun@monkmantra.com";
 

@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { TOPICS, getPosts } from "@/lib/posts";
+import { lastModified } from "@/lib/seo";
+
+/** <lastmod> is the last real content change (lib/lastmod.json), not the build time. */
+const lm = (path: string, fallback?: string) => { const d = lastModified(path) ?? fallback; return d ? new Date(d) : undefined; };
 
 const ROUTES: [string, number][] = [
   ["/", 1], ["/get-started", 0.7], ["/platform", 0.6], ["/case-studies", 0.7], ["/revenue-leak-estimator", 0.6],
@@ -21,8 +25,8 @@ const ROUTES: [string, number][] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: MetadataRoute.Sitemap = ROUTES.map(([p, priority]) => ({ url: `${SITE.url}${p}`, lastModified: new Date(), changeFrequency: "monthly", priority }));
-  const posts: MetadataRoute.Sitemap = getPosts().map((p) => ({ url: `${SITE.url}/blog/${p.slug}`, lastModified: new Date(p.updated || p.date), changeFrequency: "yearly", priority: 0.6 }));
-  return [...pages, { url: `${SITE.url}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    ...TOPICS.map((t) => ({ url: `${SITE.url}/blog/category/${t.slug}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.6 })), ...posts];
+  const pages: MetadataRoute.Sitemap = ROUTES.map(([p, priority]) => ({ url: `${SITE.url}${p}`, lastModified: lm(p), changeFrequency: "monthly", priority }));
+  const posts: MetadataRoute.Sitemap = getPosts().map((p) => ({ url: `${SITE.url}/blog/${p.slug}`, lastModified: lm(`/blog/${p.slug}`, p.updated || p.date), changeFrequency: "yearly", priority: 0.6 }));
+  return [...pages, { url: `${SITE.url}/blog`, lastModified: lm("/blog"), changeFrequency: "weekly", priority: 0.7 },
+    ...TOPICS.map((t) => ({ url: `${SITE.url}/blog/category/${t.slug}`, lastModified: lm(`/blog/category/${t.slug}`), changeFrequency: "weekly" as const, priority: 0.6 })), ...posts];
 }

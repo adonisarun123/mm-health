@@ -5,6 +5,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { fmtDate, getPost, getPosts, nextStepFor } from "@/lib/posts";
 import { CtaBand } from "@/components/CtaBand";
 import { SITE } from "@/lib/site";
+import { lastModified, withSeo } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -14,12 +15,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPost((await params).slug);
   if (!p) return {};
-  return {
-    title: p.title,
+  return withSeo({
+    title: p.seoTitle || p.title,
     description: p.description,
     alternates: { canonical: `/blog/${p.slug}` },
     openGraph: { type: "article", title: p.title, description: p.description, publishedTime: p.date },
-  };
+  });
+}
+
+/** Latest of the post's own "updated" field and its last recorded content change. */
+function postModified(p: { slug: string; date: string; updated?: string }) {
+  const tracked = lastModified(`/blog/${p.slug}`);
+  const own = p.updated || p.date;
+  return tracked && tracked.slice(0, 10) > own ? tracked : own;
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,7 +41,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     headline: p.title,
     description: p.description,
     datePublished: p.date,
-    dateModified: p.updated || p.date,
+    dateModified: postModified(p),
     mainEntityOfPage: `${SITE.url}/blog/${p.slug}`,
     author: { "@type": "Organization", name: "Monk Mantra", url: SITE.url },
     publisher: { "@id": `${SITE.url}/#organization` },

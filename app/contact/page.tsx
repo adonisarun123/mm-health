@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { LeadForm, type Intent } from "@/components/LeadForm";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Contact Monk Mantra",
   description: "Talk to Monk Mantra about marketing and growth software for your business or practice. Email, call, WhatsApp, or book a 30-minute call.",
   alternates: { canonical: "/contact" },
-};
+});
 
 const WAYS = [
   { label: "Call", value: SITE.phone, href: SITE.phoneHref },

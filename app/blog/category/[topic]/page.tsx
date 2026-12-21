@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { TOPICS, getPosts, topicOf } from "@/lib/posts";
 import { BlogCta, BlogHero, TopicNav, toCard } from "@/components/PostList";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const { topic } = await params;
   const t = TOPICS.find((x) => x.slug === topic);
   if (!t) return {};
-  return { title: `${t.label} marketing notes`, description: t.blurb, alternates: { canonical: `/blog/category/${t.slug}` } };
+  return withSeo({ title: `${t.label} marketing notes`, description: t.blurb, alternates: { canonical: `/blog/category/${t.slug}` } });
 }
 
 export default async function TopicPage({ params }: { params: Promise<{ topic: string }> }) {

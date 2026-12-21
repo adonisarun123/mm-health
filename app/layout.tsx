@@ -9,6 +9,8 @@ import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
 import { SiteChrome } from "@/components/SiteChrome";
 import { SITE } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/seo";
+import { PageDates } from "@/components/PageDates";
 
 // The two faces on the business card: Noto Serif Display for headlines, Open Sans for everything else.
 const notoDisplay = Noto_Serif_Display({
@@ -25,7 +27,7 @@ const openSans = Open_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Monk Mantra | Performance marketing and growth technology",
+    default: "Monk Mantra | Performance marketing and growth tech",
     template: "%s | Monk Mantra",
   },
   description:
@@ -34,12 +36,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    url: SITE.url,
+    locale: "en_IN",
     title: "Monk Mantra | Performance marketing and growth technology",
     description:
       "Get found, turn enquiries into customers, and measure what each one cost. One team for search, ads, conversion and the software behind them, across ten sectors.",
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", site: "@mantra_monk" },
+  twitter: { card: "summary_large_image", site: "@mantra_monk", images: [OG_IMAGE.url] },
   robots: { index: true, follow: true },
 };
 
@@ -73,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileBar />
         </SiteChrome>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+        <PageDates />
         {/* gtag.js is ~500KB uncompressed; load it after the page is idle so it never competes with first paint. */}
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}`} strategy="lazyOnload" />
         <Script id="ga4" strategy="lazyOnload">

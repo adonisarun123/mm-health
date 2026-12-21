@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "E-commerce & D2C Marketing",
   description:
     "D2C growth built on contribution margin, not revenue: RTO and COD economics, retention over acquisition, and conversion without dark patterns.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/industries/ecommerce",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/industries/ecommerce",

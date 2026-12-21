@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { LeakEstimator } from "@/components/LeakEstimator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Revenue leak estimator for clinics, doctors and hospitals",
   description: "Three inputs, no email: estimate what unanswered enquiries, no-shows and missed local demand cost your practice each month. An India example, in rupees.",
   alternates: { canonical: "/revenue-leak-estimator" },
-};
+});
 
 export default function EstimatorPage() {
   return (

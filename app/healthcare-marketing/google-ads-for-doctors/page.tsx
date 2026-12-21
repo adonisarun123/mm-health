@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Google Ads for Doctors & Clinics",
   description:
     "Google Ads for doctors and clinics in India: policy-safe campaign structure, call-only ads, realistic geofencing",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/healthcare-marketing/google-ads-for-doctors",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/healthcare-marketing/google-ads-for-doctors",

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Education Marketing",
   description:
     "Enrolment marketing for schools, colleges, coaching and edtech — built around the CCPA 2024 coaching advertising rules and measured in enrolled students.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/industries/education",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/industries/education",

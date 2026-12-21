@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Industries We Work In",
   description:
     "Ten sectors, each with its own buying journey, channel mix and Indian regulatory layer — from RERA and SEBI to the MCI code and the CCPA coaching rules.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/industries",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/industries",

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "SaaS & Technology Marketing",
   description:
     "SaaS marketing built on compounding content and product-led growth — bottom-of-funnel pages, review platforms and pipeline metrics instead of MQL counts.",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/industries/saas",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/industries/saas",

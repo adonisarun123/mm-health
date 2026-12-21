@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Careers at Monk Mantra",
+export const metadata: Metadata = withSeo({
+  title: "Careers",
   description: "We hire slowly and rarely. The kind of people we look for, and how to send us your work even when nothing is listed.",
   alternates: { canonical: "/careers" },
-};
+});
 
 const ROLES = [
   { title: "SEO strategist", body: "You have ranked a business in a competitive market and can explain why. You know when a page helps a buyer and when it breaches the rules of their sector." },

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Custom Clinic Software",
   description:
     "Custom software for clinics in India: booking that fits your slot rules, queue and token management, patient CRM with recall",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/custom-tools/for-clinics",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/custom-tools/for-clinics",

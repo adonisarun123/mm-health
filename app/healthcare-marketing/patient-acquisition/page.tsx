@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Patient Acquisition Strategy",
   description:
     "Patient acquisition systems for Indian healthcare: calculate true patient acquisition cost, fix the funnel stages that leak, cut no-shows, run recall",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/healthcare-marketing/patient-acquisition",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/healthcare-marketing/patient-acquisition",

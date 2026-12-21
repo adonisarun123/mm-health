@@ -1,0 +1,4 @@
+#!/bin/sh
+# Moves a page's dateModified only when its content changed. See scripts/lastmod.mjs.
+node scripts/lastmod.mjs || exit 1
+git add lib/lastmod.json scripts/lastmod-hashes.json

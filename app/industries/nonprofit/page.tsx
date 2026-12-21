@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Nonprofit Marketing",
   description:
     "Donor acquisition, retention and compliance for Indian NGOs — recurring giving infrastructure, FCRA and 80G realities, CSR funding and Google Ad Grants.",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/industries/nonprofit",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/industries/nonprofit",

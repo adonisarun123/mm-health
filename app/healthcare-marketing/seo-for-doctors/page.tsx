@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "SEO for Doctors & Clinics",
   description:
     "Medical SEO for doctors and clinics in India: YMYL-grade content, clinician review bylines, entity building, condition page architecture",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/healthcare-marketing/seo-for-doctors",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/healthcare-marketing/seo-for-doctors",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { Arches } from "@/components/Arches";
 import { CountUp } from "@/components/CountUp";
@@ -11,17 +12,17 @@ import { LeadForm } from "@/components/LeadForm";
 import { CtaBand } from "@/components/CtaBand";
 import { PRICE, SITE } from "@/lib/site";
 
-const TITLE = "Monk Mantra | Healthcare MarTech Studio for doctors, clinics and hospitals";
+const TITLE = "Healthcare MarTech for Doctors & Clinics | Monk Mantra";
 const DESCRIPTION =
   "Healthcare MarTech studio in Bengaluru for doctors, clinics and hospitals: search, ads, front-desk automation and MedDeskOS, reported in attended patients.";
 
 /** The homepage leads with healthcare, as the business card does; every other page keeps the site-wide defaults. */
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: SITE.name, url: SITE.url, title: TITLE, description: DESCRIPTION },
-};
+});
 
 const PRACTICES: { name: string; price: string; href: string; icon: IconName; tone: string; body: string }[] = [
   { name: "Individual doctors", price: PRICE.doctor, href: "/healthcare-marketing/doctors", icon: "stethoscope", tone: "bg-blush", body: "Consultants who practise across two or three hospitals and need patients to find them, not the hospital's switchboard." },

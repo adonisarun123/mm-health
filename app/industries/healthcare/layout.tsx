@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Healthcare & Medical Marketing",
   description:
     "Marketing for pharma, medical devices, diagnostics, telehealth, health insurance and wellness brands in India — built around what the rules actually allow.",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     url: "/industries/healthcare",
     type: "website",
   },
-};
+});
 
 export default function HealthcareLayout({
   children,

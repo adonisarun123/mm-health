@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Financial Services Marketing",
   description:
     "Compliant acquisition for fintech, advisers, lenders and insurers — built inside SEBI, RBI and IRDAI advertising rules rather than around them.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/industries/financial",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/industries/financial",

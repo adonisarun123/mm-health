@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { getPosts } from "@/lib/posts";
 import { BlogCta, BlogHero, TopicNav, TopicTiles, toCard } from "@/components/PostList";
 import { FeatureCard, MiniCard } from "@/components/PostCard";
 import { CtaBand } from "@/components/CtaBand";
 import { PostGrid } from "@/components/PostGrid";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Notes on marketing that pays back",
   description: "Practical notes on search, paid media, conversion and compliance across D2C, SaaS, hospitality, healthcare, property and the other sectors we work in.",
   alternates: { canonical: "/blog" },
-};
+});
 
 export default function Blog() {
   const posts = getPosts();

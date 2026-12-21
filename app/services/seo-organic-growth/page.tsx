@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "SEO & Organic Growth Services",
   description:
     "Technical SEO, topical authority and entity building that compounds — plus the AI-citation work that keeps you visible when the answer never becomes a click.",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/services/seo-organic-growth",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/services/seo-organic-growth",

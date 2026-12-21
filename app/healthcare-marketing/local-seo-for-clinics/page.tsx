@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Local SEO for Clinics",
   description:
     "Local SEO for clinics in India: Google Business Profile optimisation, grid rank tracking, category and service mapping, review velocity",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/healthcare-marketing/local-seo-for-clinics",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/healthcare-marketing/local-seo-for-clinics",

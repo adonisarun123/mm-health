@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Conversion Rate Optimisation",
   description:
     "CRO grounded in evidence rather than opinion: research first, tests powered properly, and honest reporting on the ones that lost. Most A/B tests are noise.",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "/services/conversion-optimization",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/services/conversion-optimization",

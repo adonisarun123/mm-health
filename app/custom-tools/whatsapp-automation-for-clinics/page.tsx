@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "WhatsApp Automation for Clinics",
   description:
     "WhatsApp automation for clinics and doctors in India: appointment confirmations, reminders, one-tap reschedule, missed-call recovery and recall",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     url: "/custom-tools/whatsapp-automation-for-clinics",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/custom-tools/whatsapp-automation-for-clinics",

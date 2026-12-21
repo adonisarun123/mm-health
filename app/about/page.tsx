@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About Monk Mantra",
+export const metadata: Metadata = withSeo({
+  title: "About Us",
   description: "Monk Mantra is a marketing and engineering team working across ten sectors. How we started, how we work, and what you can hold us to.",
   alternates: { canonical: "/about" },
-};
+});
 
 const PATH = [
   { title: "Search first", body: "Founded around technical SEO and organic growth, not reselling paid media." },

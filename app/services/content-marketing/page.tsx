@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Content Marketing Services",
   description:
     "Content run as an editorial system: topic clusters, briefs before writing, expert review, scheduled refreshes and distribution — measured in enquiries.",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/services/content-marketing",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/services/content-marketing",

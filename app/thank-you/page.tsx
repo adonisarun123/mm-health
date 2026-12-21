@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { LeadTracker } from "@/components/LeadTracker";
 import { REFERENCE_PATTERN } from "@/lib/reference";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Thank you",
   description: "Your enquiry has reached Monk Mantra.",
   robots: { index: false, follow: false },
   alternates: { canonical: "/thank-you" },
-};
+});
 
 type Kind = "audit" | "contact" | "reference";
 

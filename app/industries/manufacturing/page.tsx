@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContentPage } from "@/components/ContentPage";
 import type { ContentPageData } from "@/lib/page-schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Manufacturing Marketing",
   description:
     "Industrial B2B marketing built on specification depth — technical documentation, part-level search, export enquiries and patient multi-touch attribution.",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     url: "/industries/manufacturing",
     type: "website",
   },
-};
+});
 
 const data: ContentPageData = {
   path: "/industries/manufacturing",
