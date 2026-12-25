@@ -147,6 +147,11 @@ export function init() {
   })});
   all('[data-jump]',fx).forEach(function(b){b.addEventListener('click',function(){var g=$(b.getAttribute('data-jump'));g.open=true;g.scrollIntoView({block:'start'})})});
   fold();draw();
+  /* Section menu on phones and tablets */
+  var menu=$('menu');
+  all('.menu-panel a').forEach(function(a){a.addEventListener('click',function(){menu.open=false})});
+  document.addEventListener('click',function(ev){if(menu.open&&!menu.contains(ev.target))menu.open=false});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')menu.open=false});
   /* "Ask for a demo" ticks the demo option in the proposal form */
   all('[data-need]').forEach(function(l){l.addEventListener('click',function(){var el=$(l.getAttribute('data-need'));if(el&&!el.checked){el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}))}})});
 })();
